@@ -1,0 +1,3568 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برامج الباحثين الدولية: بناء الهوية الرقمية الأكاديمية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark-teal: #0D4F5C;
+    --teal: #028090;
+    --light-teal: #00A896;
+    --mint: #02C39A;
+    --white: #FFFFFF;
+    --off-white: #F5F9FA;
+    --light-gray: #E8F4F7;
+    --mid-gray: #64748B;
+    --dark-gray: #1E293B;
+    --orcid-green: #A6CE39;
+    --scholar-blue: #4285F4;
+    --rg-teal: #00CCBB;
+    --academia-blue: #41AFFC;
+    --gold: #F5A623;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background: #0a0a0a;
+    color: var(--white);
+    overflow: hidden;
+    user-select: none;
+  }
+
+  /* PRESENTATION CONTAINER */
+  #presentation {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1);
+    transform: translateX(-40px);
+    overflow: hidden;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateX(0);
+  }
+
+  .slide.exit {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  /* ===== SLIDE 1: TITLE ===== */
+  #slide-1 {
+    background: var(--dark-teal);
+    display: grid;
+    grid-template-columns: 1fr 300px;
+  }
+
+  .s1-left {
+    padding: 60px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .s1-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(2,195,154,0.15);
+    border: 1px solid rgba(2,195,154,0.4);
+    border-radius: 30px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: var(--mint);
+    margin-bottom: 30px;
+    width: fit-content;
+    animation: fadeInDown 0.8s 0.2s both;
+  }
+
+  .s1-title {
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 16px;
+    animation: fadeInDown 0.8s 0.4s both;
+  }
+
+  .s1-title span { color: var(--mint); }
+
+  .s1-subtitle {
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 300;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 40px;
+    animation: fadeInDown 0.8s 0.6s both;
+  }
+
+  .s1-divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--mint), transparent);
+    margin-bottom: 30px;
+    animation: expandWidth 0.8s 0.8s both;
+  }
+
+  .s1-meta {
+    display: flex;
+    gap: 24px;
+    animation: fadeInDown 0.8s 1s both;
+  }
+
+  .s1-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .s1-meta-item .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--mint);
+  }
+
+  .s1-right {
+    background: var(--teal);
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    animation: fadeInLeft 0.8s 0.6s both;
+  }
+
+  .platform-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .platform-badge:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateX(-4px);
+  }
+
+  .pb-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 900; font-family: monospace;
+    flex-shrink: 0;
+  }
+
+  .pb-name { font-size: 14px; font-weight: 600; }
+  .pb-desc { font-size: 11px; opacity: 0.7; margin-top: 2px; }
+
+  .s1-bottom-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--mint), var(--light-teal), var(--teal));
+  }
+
+  /* ===== SLIDE 2: WHY ===== */
+  #slide-2 { background: var(--off-white); color: var(--dark-gray); }
+
+  /* ===== SLIDE 3: OVERVIEW ===== */
+  #slide-3 { background: var(--dark-teal); }
+
+  /* ===== SLIDES 4-8: PLATFORMS ===== */
+  #slide-4 { background: var(--off-white); color: var(--dark-gray); }
+  #slide-5 { background: var(--off-white); color: var(--dark-gray); }
+  #slide-6 { background: var(--off-white); color: var(--dark-gray); }
+  #slide-7 { background: var(--off-white); color: var(--dark-gray); }
+  #slide-8 { background: var(--off-white); color: var(--dark-gray); }
+
+  /* ===== COMMON COMPONENTS ===== */
+  .slide-header {
+    padding: 24px 60px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .slide-header.dark { background: var(--dark-teal); color: var(--white); }
+  .slide-header.orcid { background: var(--orcid-green); color: var(--white); }
+  .slide-header.scholar { background: var(--scholar-blue); color: var(--white); }
+  .slide-header.rg { background: var(--rg-teal); color: var(--white); }
+  .slide-header.academia { background: var(--academia-blue); color: var(--white); }
+  .slide-header.teal { background: var(--teal); color: var(--white); }
+  .slide-header.gold { background: var(--gold); color: var(--white); }
+
+  .sh-accent {
+    width: 6px;
+    border-radius: 3px;
+    align-self: stretch;
+    flex-shrink: 0;
+  }
+
+  .sh-title {
+    font-size: clamp(20px, 3vw, 30px);
+    font-weight: 800;
+  }
+
+  .sh-sub {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-top: 2px;
+  }
+
+  .slide-content {
+    flex: 1;
+    padding: 28px 60px;
+    overflow: hidden;
+  }
+
+  /* CARDS */
+  .card-grid {
+    display: grid;
+    gap: 16px;
+    height: 100%;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+
+  .card-top {
+    padding: 16px 20px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .card-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark-gray);
+  }
+
+  .card-body {
+    padding: 0 20px 16px;
+    font-size: 13px;
+    color: var(--mid-gray);
+    line-height: 1.7;
+  }
+
+  /* STATS */
+  .stat-row {
+    display: flex;
+    gap: 16px;
+  }
+
+  .stat-card {
+    flex: 1;
+    background: var(--white);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .stat-number {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--mid-gray);
+  }
+
+  /* STEPS */
+  .steps-timeline {
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+    height: 100%;
+  }
+
+  .step-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  .step-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: -50%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--mint), rgba(2,195,154,0.2));
+    z-index: 0;
+  }
+
+  .step-num {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 900;
+    color: var(--white);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+
+  .step-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    width: 100%;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.05);
+    flex: 1;
+  }
+
+  .step-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark-gray);
+    margin-bottom: 8px;
+  }
+
+  .step-body {
+    font-size: 11.5px;
+    color: var(--mid-gray);
+    line-height: 1.6;
+  }
+
+  /* TABLE */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+  }
+
+  .compare-table th {
+    padding: 14px 16px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .compare-table td {
+    padding: 12px 16px;
+    text-align: center;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .compare-table tr:nth-child(even) td { background: rgba(2,128,144,0.04); }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table td:first-child { text-align: right; font-weight: 600; color: var(--dark-gray); }
+
+  /* BOTTOM BAR */
+  .slide-footer {
+    padding: 10px 60px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* TWO COLUMN LAYOUT */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    height: 100%;
+  }
+
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    height: 100%;
+  }
+
+  /* LIST ITEMS */
+  .check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--white);
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--dark-gray);
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.04);
+    line-height: 1.5;
+    transition: transform 0.2s;
+  }
+
+  .check-item:hover { transform: translateX(-4px); }
+
+  .check-dot {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    color: var(--white);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* NAVIGATION */
+  #nav {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    padding: 10px 20px;
+    z-index: 1000;
+  }
+
+  .nav-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    background: transparent;
+    color: var(--white);
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  .nav-btn:hover {
+    background: var(--mint);
+    border-color: var(--mint);
+    transform: scale(1.1);
+  }
+
+  .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .nav-btn:disabled:hover { background: transparent; border-color: rgba(255,255,255,0.3); transform: none; }
+
+  #slide-counter {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    min-width: 60px;
+    text-align: center;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .pdot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .pdot.active {
+    background: var(--mint);
+    width: 20px;
+    border-radius: 3px;
+  }
+
+  /* SLIDE NUMBER */
+  #slide-number {
+    position: fixed;
+    top: 20px;
+    left: 24px;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    z-index: 1000;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  /* FULLSCREEN BTN */
+  #fullscreen-btn {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    cursor: pointer;
+    z-index: 1000;
+    font-family: 'Cairo', sans-serif;
+    transition: all 0.2s;
+  }
+
+  #fullscreen-btn:hover { background: rgba(2,195,154,0.3); color: var(--mint); }
+
+  /* ANIMATIONS */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes expandWidth {
+    from { width: 0; }
+    to { width: 80px; }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .slide.active .animate-1 { animation: fadeInUp 0.6s 0.1s both; }
+  .slide.active .animate-2 { animation: fadeInUp 0.6s 0.2s both; }
+  .slide.active .animate-3 { animation: fadeInUp 0.6s 0.3s both; }
+  .slide.active .animate-4 { animation: fadeInUp 0.6s 0.4s both; }
+  .slide.active .animate-5 { animation: fadeInUp 0.6s 0.5s both; }
+  .slide.active .animate-6 { animation: fadeInUp 0.6s 0.6s both; }
+  .slide.active .scale-in { animation: scaleIn 0.5s 0.2s both; }
+
+  /* PLATFORM COLORS */
+  .bg-orcid { background: var(--orcid-green); }
+  .bg-scholar { background: var(--scholar-blue); }
+  .bg-rg { background: var(--rg-teal); }
+  .bg-academia { background: var(--academia-blue); }
+  .bg-teal { background: var(--teal); }
+  .bg-mint { background: var(--mint); }
+  .bg-gold { background: var(--gold); }
+  .bg-dark { background: var(--dark-teal); }
+  .bg-mid { background: var(--mid-gray); }
+  .color-orcid { color: var(--orcid-green); }
+  .color-scholar { color: var(--scholar-blue); }
+  .color-rg { color: var(--rg-teal); }
+  .color-academia { color: var(--academia-blue); }
+  .color-teal { color: var(--teal); }
+  .color-mint { color: var(--mint); }
+  .color-dark { color: var(--dark-gray); }
+  .color-mid { color: var(--mid-gray); }
+  .color-white { color: var(--white); }
+
+  /* PLATFORM CENTER DIAGRAM */
+  .integration-diagram {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .id-center {
+    position: absolute;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: var(--orcid-green);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    box-shadow: 0 0 0 12px rgba(166,206,57,0.15), 0 0 0 24px rgba(166,206,57,0.08);
+    z-index: 2;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 900;
+  }
+
+  .id-satellite {
+    position: absolute;
+    width: 100px; height: 70px;
+    border-radius: 12px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+
+  .id-line {
+    position: absolute;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(2,195,154,0.6), rgba(2,195,154,0.1));
+    transform-origin: left center;
+    z-index: 1;
+  }
+
+  /* CHALLENGE ITEMS */
+  .challenge-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-bottom: 12px;
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .challenge-problem {
+    padding: 12px 16px;
+    background: #FFF5F5;
+    border-right: 3px solid #FF6B6B;
+    font-size: 13px;
+    font-weight: 600;
+    color: #C0392B;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .challenge-solution {
+    padding: 12px 16px;
+    background: #F0FFF9;
+    border-right: 3px solid var(--mint);
+    font-size: 13px;
+    color: #0D6E4C;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* PRACTICE CARDS */
+  .practice-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .practice-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+  }
+
+  .practice-num {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 900;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+
+  /* RESOURCES */
+  .resource-card {
+    background: var(--white);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .resource-header {
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .resource-links {
+    padding: 14px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .resource-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--teal);
+    text-decoration: none;
+    padding: 8px 12px;
+    background: var(--light-gray);
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+
+  .resource-link:hover {
+    background: var(--mint);
+    color: var(--white);
+    transform: translateX(-4px);
+  }
+
+  /* TIMELINE WEEKS */
+  .week-card {
+    background: var(--white);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .week-header {
+    padding: 14px 16px;
+    color: var(--white);
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .week-body {
+    padding: 14px 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .week-task {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--dark-gray);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    line-height: 1.5;
+  }
+
+  .week-task:last-child { border-bottom: none; }
+
+  /* CONCLUSION SLIDE */
+  #slide-15 { background: var(--dark-teal); }
+
+  .conclusion-content {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    height: 100%;
+  }
+
+  .conclusion-left {
+    padding: 50px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .c-big-title {
+    font-size: clamp(50px, 7vw, 80px);
+    font-weight: 900;
+    color: var(--mint);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .c-sub { font-size: 22px; color: rgba(255,255,255,0.75); margin-bottom: 36px; }
+
+  .c-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 16px;
+    color: rgba(255,255,255,0.85);
+    transition: transform 0.2s;
+  }
+
+  .c-step:hover { transform: translateX(-6px); color: var(--mint); }
+
+  .c-step-num {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: rgba(2,195,154,0.2);
+    border: 1px solid rgba(2,195,154,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: var(--mint);
+    flex-shrink: 0;
+  }
+
+  .conclusion-right {
+    background: rgba(0,0,0,0.2);
+    border-right: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px 30px;
+  }
+
+  .c-platform-stat {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.3s;
+  }
+
+  .c-platform-stat:hover {
+    background: rgba(255,255,255,0.12);
+    transform: translateX(4px);
+  }
+
+  .cps-color { width: 6px; border-radius: 3px; align-self: stretch; }
+  .cps-name { font-size: 14px; font-weight: 700; color: var(--white); }
+  .cps-desc { font-size: 11px; opacity: 0.6; margin-top: 2px; }
+
+  /* GRID LAYOUT FOR OVERVIEW */
+  .platforms-overview {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    height: 100%;
+    align-items: start;
+  }
+
+  .po-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .po-card:hover {
+    background: rgba(255,255,255,0.14);
+    transform: translateY(-4px);
+  }
+
+  .po-icon {
+    width: 64px; height: 64px;
+    border-radius: 16px;
+    margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 900;
+    font-family: monospace;
+    color: var(--white);
+  }
+
+  .po-name {
+    font-size: 16px; font-weight: 800;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .po-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+  }
+
+  .po-tag {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* ORCID detailed slide */
+  .orcid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    height: 100%;
+  }
+
+  .orcid-what {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+  }
+
+  .orcid-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .orcid-stat-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-right: 4px solid;
+    transition: transform 0.2s;
+  }
+
+  .orcid-stat-card:hover { transform: translateX(-4px); }
+
+  .osc-num {
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .osc-label {
+    font-size: 13px;
+    color: var(--mid-gray);
+    margin-top: 2px;
+  }
+
+  /* Scholar metrics */
+  .metric-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 18px;
+    border-right: 4px solid;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    transition: transform 0.2s;
+  }
+
+  .metric-card:hover { transform: translateX(-4px); }
+
+  .metric-name {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+
+  .metric-desc {
+    font-size: 12px;
+    color: var(--mid-gray);
+    line-height: 1.6;
+  }
+
+  /* Keyboard hint */
+  #keyboard-hint {
+    position: fixed;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(2,195,154,0.9);
+    color: var(--white);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 12px;
+    z-index: 999;
+    animation: fadeInDown 0.5s 1.5s both, fadeOut 0.5s 4s forwards;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  @keyframes fadeOut {
+    to { opacity: 0; pointer-events: none; }
+  }
+
+  /* SECTION TITLE LABEL */
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(2,128,144,0.1);
+    color: var(--teal);
+    border: 1px solid rgba(2,128,144,0.2);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div id="keyboard-hint">⌨️ استخدم أسهم لوحة المفاتيح أو اضغط على الأزرار للتنقل</div>
+<div id="slide-number">1 / 15</div>
+<button id="fullscreen-btn" onclick="toggleFullscreen()">⛶ ملء الشاشة</button>
+
+<div id="presentation">
+
+  <!-- SLIDE 1: TITLE -->
+  <div class="slide active" id="slide-1">
+    <div style="display:grid;grid-template-columns:1fr 280px;height:100%">
+      <div class="s1-left">
+        <div class="s1-tag animate-1">🎓 دورة تدريبية متكاملة</div>
+        <div class="s1-title animate-2">برامج الباحثين<br><span>الدولية</span></div>
+        <div class="s1-subtitle animate-3">بناء الهوية الرقمية الأكاديمية</div>
+        <div class="s1-divider animate-4"></div>
+        <div class="s1-meta animate-5">
+          <div class="s1-meta-item"><span class="dot"></span>45-60 دقيقة</div>
+          <div class="s1-meta-item"><span class="dot"></span>ماجستير / دكتوراه</div>
+          <div class="s1-meta-item"><span class="dot"></span>أعضاء هيئة التدريس</div>
+        </div>
+        <div style="margin-top:30px;font-size:13px;color:rgba(255,255,255,0.4)" class="animate-6">مجلة تدبر · خبرات طيبة · 2026</div>
+      </div>
+      <div class="s1-right">
+        <div class="platform-badge animate-1">
+          <div class="pb-icon bg-orcid" style="color:#fff;font-size:12px">iD</div>
+          <div><div class="pb-name">ORCID</div><div class="pb-desc" style="color:rgba(255,255,255,0.6)">المعرف الدائم للباحث</div></div>
+        </div>
+        <div class="platform-badge animate-2">
+          <div class="pb-icon bg-scholar">G</div>
+          <div><div class="pb-name">Google Scholar</div><div class="pb-desc" style="color:rgba(255,255,255,0.6)">قياس التأثير البحثي</div></div>
+        </div>
+        <div class="platform-badge animate-3">
+          <div class="pb-icon bg-rg" style="font-size:12px">RG</div>
+          <div><div class="pb-name">ResearchGate</div><div class="pb-desc" style="color:rgba(255,255,255,0.6)">شبكة التواصل البحثي</div></div>
+        </div>
+        <div class="platform-badge animate-4">
+          <div class="pb-icon bg-academia" style="font-size:11px">Ac</div>
+          <div><div class="pb-name">Academia.edu</div><div class="pb-desc" style="color:rgba(255,255,255,0.6)">النشر والانتشار</div></div>
+        </div>
+        <div style="margin-top:8px;text-align:center;font-size:11px;color:rgba(255,255,255,0.3)" class="animate-5">منظومة متكاملة ✦ محور مركزي</div>
+      </div>
+    </div>
+    <div class="s1-bottom-bar"></div>
+  </div>
+
+  <!-- SLIDE 2: WHY -->
+  <div class="slide" id="slide-2">
+    <div class="slide-header dark">
+      <div class="sh-accent bg-mint"></div>
+      <div><div class="sh-title">لماذا الهوية الرقمية الأكاديمية؟</div></div>
+    </div>
+    <div class="slide-content">
+      <div class="card-grid animate-1" style="grid-template-columns:repeat(4,1fr);grid-template-rows:1fr">
+        <div class="card animate-1">
+          <div class="card-top"><div class="card-icon bg-teal">🌐</div><div class="card-title">الظهور العالمي</div></div>
+          <div class="card-body">يبحث عنك آلاف الباحثين حول العالم يومياً. الهوية الرقمية القوية تضمن ظهورك في أبحاث الاستشهاد والتعاون الدولي.</div>
+        </div>
+        <div class="card animate-2">
+          <div class="card-top"><div class="card-icon bg-scholar">🔒</div><div class="card-title">حماية حقوق النشر</div></div>
+          <div class="card-body">توثيق رسمي لأعمالك البحثية بمعرف فريد لا يتكرر. يضمن نسب الأعمال إليك بشكل صحيح عبر الزمن وعبر المؤسسات.</div>
+        </div>
+        <div class="card animate-3">
+          <div class="card-top"><div class="card-icon bg-mint">📊</div><div class="card-title">قياس التأثير</div></div>
+          <div class="card-body">تتبع الاقتباسات ومؤشرات التأثير البحثي مثل h-index وi10. بيانات حقيقية لتقييم مسيرتك العلمية وتطويرها.</div>
+        </div>
+        <div class="card animate-4">
+          <div class="card-top"><div class="card-icon bg-gold">🤝</div><div class="card-title">شبكة التعاون</div></div>
+          <div class="card-body">التواصل مع باحثين في تخصصك حول العالم. فرص تعاون بحثي، مراجعة الأقران، ودعوات للمؤتمرات الدولية.</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer" style="background:var(--light-gray);color:var(--dark-teal)">
+      <span>📌</span>
+      <span>أكثر من <strong>20 مليون باحث</strong> مسجل في ORCID وحده — هويتك الرقمية هي بطاقتك للعالم الأكاديمي</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: OVERVIEW -->
+  <div class="slide" id="slide-3">
+    <div style="padding:36px 60px 10px;color:var(--white)">
+      <div style="font-size:clamp(24px,3.5vw,38px);font-weight:900;margin-bottom:8px" class="animate-1">المنصات الأكاديمية الأربع الكبرى</div>
+      <div style="font-size:15px;color:var(--mint);margin-bottom:28px" class="animate-2">منظومة متكاملة لبناء هويتك البحثية الرقمية</div>
+    </div>
+    <div class="slide-content" style="padding-top:0">
+      <div class="platforms-overview">
+        <div class="po-card animate-1">
+          <div class="po-icon bg-orcid">iD</div>
+          <div class="po-name">ORCID</div>
+          <div class="po-desc">المعرف الدائم للباحث. المعيار الدولي المقبول من كل المجلات والناشرين الكبار.</div>
+          <div class="po-tag" style="background:rgba(166,206,57,0.2);color:#A6CE39">الأولوية الأولى دائماً</div>
+        </div>
+        <div class="po-card animate-2">
+          <div class="po-icon bg-scholar">G</div>
+          <div class="po-name">Google Scholar</div>
+          <div class="po-desc">قياس الاقتباسات ومؤشرات التأثير. الأداة الأشمل لتتبع تأثيرك العلمي عالمياً.</div>
+          <div class="po-tag" style="background:rgba(66,133,244,0.2);color:#4285F4">h-index & i10-index</div>
+        </div>
+        <div class="po-card animate-3">
+          <div class="po-icon bg-rg" style="font-size:18px">RG</div>
+          <div class="po-name">ResearchGate</div>
+          <div class="po-desc">شبكة التواصل البحثي الاحترافية. ارفع أبحاثك وتواصل مع ملايين الباحثين.</div>
+          <div class="po-tag" style="background:rgba(0,204,187,0.2);color:#00CCBB">RG Score & التواصل</div>
+        </div>
+        <div class="po-card animate-4">
+          <div class="po-icon bg-academia" style="font-size:16px">Ac</div>
+          <div class="po-name">Academia.edu</div>
+          <div class="po-desc">النشر والانتشار الأكاديمي الواسع. ملايين الباقة البحثية في مكان واحد.</div>
+          <div class="po-tag" style="background:rgba(65,175,252,0.2);color:#41AFFC">نشر & تحليلات</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer" style="background:rgba(2,195,154,0.15);color:var(--mint)">
+      <span>🔗</span>
+      <strong>جميع المنصات تتكامل مع بعضها — ORCID هو المحور المركزي الذي يربطها</strong>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: ORCID WHAT -->
+  <div class="slide" id="slide-4">
+    <div class="slide-header orcid">
+      <div class="sh-accent" style="background:rgba(255,255,255,0.5)"></div>
+      <div>
+        <div class="sh-title">ORCID — Open Researcher and Contributor ID</div>
+        <div class="sh-sub">ما هو ORCID وأهميته؟</div>
+      </div>
+    </div>
+    <div class="slide-content">
+      <div class="orcid-layout">
+        <div class="orcid-what animate-1">
+          <div class="section-label">📋 تعريف وأهمية</div>
+          <div class="check-list">
+            <div class="check-item"><div class="check-dot bg-orcid">✓</div><span>معرف رقمي فريد مكوّن من 16 خانة يميّزك عن الباحثين الآخرين</span></div>
+            <div class="check-item"><div class="check-dot bg-orcid">✓</div><span>يحل مشكلة تكرار الأسماء بشكل نهائي ودائم</span></div>
+            <div class="check-item"><div class="check-dot bg-orcid">✓</div><span>مجاني وغير ربحي — للباحثين الأفراد مدى الحياة</span></div>
+            <div class="check-item"><div class="check-dot bg-orcid">✓</div><span>مقبول من آلاف المجلات والناشرين الدوليين الكبار</span></div>
+            <div class="check-item"><div class="check-dot bg-orcid">✓</div><span>يربط جميع أعمالك البحثية في مكان واحد موحد</span></div>
+            <div class="check-item"><div class="check-dot bg-orcid">✓</div><span>يدوم مدى الحياة بغض النظر عن مؤسستك أو بلدك</span></div>
+          </div>
+          <div style="margin-top:14px;padding:12px 16px;background:rgba(166,206,57,0.1);border-radius:10px;border-right:3px solid var(--orcid-green);font-size:12.5px;color:var(--dark-gray)">
+            <strong>مثال على المعرف:</strong> <code style="direction:ltr;display:inline-block">0000-0002-1825-0097</code>
+          </div>
+        </div>
+        <div class="orcid-stats animate-2">
+          <div class="orcid-stat-card" style="border-color:var(--orcid-green)">
+            <div class="osc-num color-orcid">+20M</div>
+            <div><div style="font-weight:700;color:var(--dark-gray)">باحث مسجل</div><div class="osc-label">حول العالم</div></div>
+          </div>
+          <div class="orcid-stat-card" style="border-color:var(--teal)">
+            <div class="osc-num color-teal">+1500</div>
+            <div><div style="font-weight:700;color:var(--dark-gray)">مؤسسة شريكة</div><div class="osc-label">جامعات وناشرون</div></div>
+          </div>
+          <div class="orcid-stat-card" style="border-color:var(--mint)">
+            <div class="osc-num color-mint">+10M</div>
+            <div><div style="font-weight:700;color:var(--dark-gray)">عمل موثق</div><div class="osc-label">مقالات وبراءات وكتب</div></div>
+          </div>
+          <div style="background:var(--white);border-radius:12px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,0.06);text-align:center;border:1px solid rgba(0,0,0,0.05)">
+            <div style="font-size:13px;color:var(--mid-gray)">تأسست</div>
+            <div style="font-size:22px;font-weight:900;color:var(--dark-gray)">2012</div>
+            <div style="font-size:11px;color:var(--mid-gray)">منظمة غير ربحية مستقلة</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer" style="background:var(--orcid-green);color:var(--white)">
+      <span>🌐</span><strong>orcid.org</strong><span style="opacity:0.7">— مجاني للباحثين الأفراد | يدعم التسجيل بالعربي</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: ORCID STEPS -->
+  <div class="slide" id="slide-5">
+    <div class="slide-header dark">
+      <div class="sh-accent bg-orcid"></div>
+      <div><div class="sh-title">خطوات إنشاء حساب ORCID</div><div class="sh-sub">من الصفر إلى المعرف الرسمي في 5 خطوات</div></div>
+    </div>
+    <div class="slide-content">
+      <div class="steps-timeline animate-1">
+        <div class="step-item">
+          <div class="step-num bg-orcid">١</div>
+          <div class="step-card">
+            <div class="step-title">زيارة الموقع</div>
+            <div class="step-body">اذهب إلى <strong>orcid.org</strong> واضغط على "Register now" أو "سجّل الآن"</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num bg-teal">٢</div>
+          <div class="step-card">
+            <div class="step-title">إدخال البيانات</div>
+            <div class="step-body">الاسم الكامل، البريد الإلكتروني، كلمة المرور، وإعدادات الخصوصية</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num bg-light-teal" style="background:var(--light-teal)">٣</div>
+          <div class="step-card">
+            <div class="step-title">التفعيل</div>
+            <div class="step-body">تحقق من بريدك الإلكتروني وفعّل الحساب خلال 7 أيام</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num bg-mint">٤</div>
+          <div class="step-card">
+            <div class="step-title">إكمال الملف</div>
+            <div class="step-body">أضف التعليم والوظيفة والجوائز والمنشورات والمهارات</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num bg-gold">٥</div>
+          <div class="step-card">
+            <div class="step-title">ربط المنشورات</div>
+            <div class="step-body">استخدم CrossRef أو Scopus، أو أدخل يدوياً عبر DOI</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer" style="background:var(--light-gray);color:var(--dark-teal)">
+      <span>💡</span><span>نصيحة: استخدم <strong>بريدك المؤسسي</strong> لتسهيل التحقق والربط بالمؤسسة الأكاديمية</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: GOOGLE SCHOLAR -->
+  <div class="slide" id="slide-6">
+    <div class="slide-header scholar">
+      <div class="sh-accent" style="background:rgba(255,255,255,0.5)"></div>
+      <div><div class="sh-title">Google Scholar</div><div class="sh-sub">الملف الشخصي والمؤشرات البحثية</div></div>
+    </div>
+    <div class="slide-content">
+      <div class="two-col">
+        <div class="animate-1">
+          <div class="section-label color-scholar" style="background:rgba(66,133,244,0.1);border-color:rgba(66,133,244,0.2)">📋 خطوات إنشاء الملف</div>
+          <div class="check-list" style="gap:8px">
+            <div class="check-item"><div class="check-dot bg-scholar">١</div><span>سجّل الدخول بحساب Google</span></div>
+            <div class="check-item"><div class="check-dot bg-scholar">٢</div><span>اذهب إلى scholar.google.com</span></div>
+            <div class="check-item"><div class="check-dot bg-scholar">٣</div><span>اضغط "My profile" أو "ملفي الشخصي"</span></div>
+            <div class="check-item"><div class="check-dot bg-scholar">٤</div><span>أضف صورتك وتخصصك ومؤسستك</span></div>
+            <div class="check-item"><div class="check-dot bg-scholar">٥</div><span>راجع المنشورات التلقائية وأكملها</span></div>
+            <div class="check-item"><div class="check-dot bg-scholar">٦</div><span>فعّل خيار الإتاحة العامة للملف</span></div>
+          </div>
+        </div>
+        <div class="animate-2" style="display:flex;flex-direction:column;gap:14px">
+          <div class="section-label color-scholar" style="background:rgba(66,133,244,0.1);border-color:rgba(66,133,244,0.2)">📊 مؤشرات التأثير البحثي</div>
+          <div class="metric-card" style="border-color:var(--scholar-blue)">
+            <div class="metric-name color-scholar">h-index</div>
+            <div class="metric-desc">h مقالة اقتُبست h مرة على الأقل. كلما ارتفع كلما زاد تأثيرك البحثي المستمر والمتراكم.</div>
+          </div>
+          <div class="metric-card" style="border-color:var(--teal)">
+            <div class="metric-name color-teal">i10-index</div>
+            <div class="metric-desc">عدد المقالات التي حصلت على 10 اقتباسات أو أكثر. مقياس Google الخاص للإنتاجية البحثية.</div>
+          </div>
+          <div class="metric-card" style="border-color:var(--mint)">
+            <div class="metric-name color-mint">Citations ∑</div>
+            <div class="metric-desc">إجمالي الاقتباسات جميعها في المجلات والمؤتمرات. يظهر النطاق الكلي لتأثيرك العلمي.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer" style="background:var(--scholar-blue);color:var(--white)">
+      <span>💡</span><span>فعّل <strong>تنبيهات الاقتباس</strong> لتصلك إشعارات فور اقتباس أبحاثك | scholar.google.com</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: RESEARCHGATE -->
+  <div class="slide" id="slide-7">
+    <div class="slide-header rg">
+      <div class="sh-accent" style="background:rgba(255,255,255,0.5)"></div>
+      <div><div class="sh-title">ResearchGate</div><div class="sh-sub">شبكة التواصل البحثي الاحترافية</div></div>
+    </div>
+    <div class="slide-content">
+      <div class="card-grid animate-1" style="grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr">
+        <div class="card animate-1">
+          <div class="card-top"><div class="card-icon bg-rg">👤</div><div class="card-title">الملف الاحترافي</div></div>
+          <div class="card-body">صورة احترافية + السيرة العلمية + التخصصات والمهارات والكلمات المفتاحية</div>
+        </div>
+        <div class="card animate-2">
+          <div class="card-top"><div class="card-icon bg-teal">📄</div><div class="card-title">رفع الأبحاث</div></div>
+          <div class="card-body">PDF كامل أو مستخلص مع بيانات كاملة ودقيقة. كلما أضفت أكثر كلما ارتفع تأثيرك.</div>
+        </div>
+        <div class="card animate-3">
+          <div class="card-top"><div class="card-icon bg-gold">⭐</div><div class="card-title">RG Score</div></div>
+          <div class="card-body">مؤشر يقيس تفاعل مجتمع ResearchGate مع أبحاثك. يتحسن بالتحديث والتفاعل.</div>
+        </div>
+        <div class="card animate-4">
+          <div class="card-top"><div class="card-icon bg-orcid">📬</div><div class="card-title">طلبات النص الكامل</div></div>
+          <div class="card-body">أجب على طلبات الباحثين سريعاً خلال 48 ساعة لزيادة مؤشر التأثير والتواصل.</div>
+        </div>
+        <div class="card animate-5">
+          <div class="card-top"><div class="card-icon bg-scholar">👥</div><div class="card-title">متابعة الباحثين</div></div>
+          <div class="card-body">تابع خبراء مجالك وتفاعل مع أبحاثهم الجديدة. بناء شبكة بحثية متينة.</div>
+        </div>
+        <div class="card animate-6">
+          <div class="card-top"><div class="card-icon bg-mint">📈</div><div class="card-title">الإحصائيات</div></div>
+          <div class="card-body">تتبع المشاهدات والتنزيلات والاقتباسات لكل بحث بشكل مفصل يومي وشهري.</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer" style="background:var(--rg-teal);color:var(--white)">
+      <span>🎯</span><span>نصيحة: أجب على طلبات النص الكامل خلال <strong>48 ساعة</strong> لتحسين RG Score | researchgate.net</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: ACADEMIA -->
+  <div class="slide" id="slide-8">
+    <div class="slide-header academia">
+      <div class="sh-accent" style="background:rgba(255,255,255,0.5)"></div>
+      <div><div class="sh-title">Academia.edu</div><div class="sh-sub">النشر والانتشار الأكاديمي الواسع</div></div>
+    </div>
+    <div class="slide-content">
+      <div style="margin-bottom:14px;font-size:16px;font-weight:700;color:var(--dark-gray)" class="animate-1">مقارنة: النسخة المجانية مقابل Premium</div>
+      <div class="two-col animate-2">
+        <div class="resource-card">
+          <div class="resource-header bg-mid">🆓 النسخة المجانية</div>
+          <div class="resource-links" style="gap:8px">
+            <div class="check-item" style="background:var(--off-white)"><div class="check-dot bg-mid">✓</div><span>رفع أعداد غير محدودة من الأبحاث</span></div>
+            <div class="check-item" style="background:var(--off-white)"><div class="check-dot bg-mid">✓</div><span>إحصائيات محدودة للزيارات</span></div>
+            <div class="check-item" style="background:var(--off-white)"><div class="check-dot bg-mid">✓</div><span>متابعة الباحثين الآخرين والتفاعل</span></div>
+            <div class="check-item" style="background:var(--off-white)"><div class="check-dot bg-mid">✓</div><span>البحث والاكتشاف في قاعدة بيانات ضخمة</span></div>
+            <div class="check-item" style="background:var(--off-white)"><div class="check-dot bg-mid">✓</div><span>الملف الشخصي العام والظهور في Google</span></div>
+            <div style="margin-top:8px;padding:10px 12px;background:rgba(100,116,139,0.1);border-radius:8px;font-size:12px;color:var(--mid-gray);text-align:center">
+              مناسبة تماماً للبداية 👍
+            </div>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="resource-header bg-academia">⭐ Premium (مدفوع)</div>
+          <div class="resource-links" style="gap:8px">
+            <div class="check-item" style="background:rgba(65,175,252,0.05)"><div class="check-dot bg-academia">⭐</div><span>معرفة <strong>من شاهد بحثك</strong> بالاسم والمؤسسة</span></div>
+            <div class="check-item" style="background:rgba(65,175,252,0.05)"><div class="check-dot bg-academia">⭐</div><span>تنبيهات فورية للاقتباسات الجديدة</span></div>
+            <div class="check-item" style="background:rgba(65,175,252,0.05)"><div class="check-dot bg-academia">⭐</div><span>تحليلات مفصّلة لجمهورك البحثي</span></div>
+            <div class="check-item" style="background:rgba(65,175,252,0.05)"><div class="check-dot bg-academia">⭐</div><span>ترتيب متقدم في نتائج البحث</span></div>
+            <div class="check-item" style="background:rgba(65,175,252,0.05)"><div class="check-dot bg-academia">⭐</div><span>الوصول لمقالات مدفوعة مجاناً</span></div>
+            <div style="margin-top:8px;padding:10px 12px;background:rgba(65,175,252,0.1);border-radius:8px;font-size:12px;color:var(--academia-blue);text-align:center">
+              للباحثين المتقدمين والمحترفين
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer" style="background:var(--academia-blue);color:var(--white)">
+      <span>💡</span><span>للباحثين المبتدئين: النسخة المجانية كافية تماماً للبدء وبناء الحضور | academia.edu</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: COMPARISON TABLE -->
+  <div class="slide" id="slide-9">
+    <div class="slide-header dark">
+      <div class="sh-accent bg-mint"></div>
+      <div><div class="sh-title">مقارنة المنصات الأربع — دليلك الشامل</div></div>
+    </div>
+    <div class="slide-content animate-1">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th style="background:var(--dark-teal);color:var(--white);text-align:right">المعيار</th>
+            <th style="background:var(--orcid-green);color:var(--white)">ORCID</th>
+            <th style="background:var(--scholar-blue);color:var(--white)">Google Scholar</th>
+            <th style="background:var(--rg-teal);color:var(--white)">ResearchGate</th>
+            <th style="background:var(--academia-blue);color:var(--white)">Academia.edu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>الاستخدام الأساسي</td><td>المعرف الرسمي</td><td>قياس التأثير</td><td>التواصل والنشر</td><td>النشر والانتشار</td></tr>
+          <tr><td>مجاني كلياً؟</td><td>✅ نعم</td><td>✅ نعم</td><td>✅ نعم</td><td>✅ مجاني جزئياً</td></tr>
+          <tr><td>قياس الاقتباسات</td><td>❌</td><td>✅ متكامل</td><td>✅ محدود</td><td>❌</td></tr>
+          <tr><td>التواصل مع باحثين</td><td>❌</td><td>❌</td><td>✅ ممتاز</td><td>✅ جيد</td></tr>
+          <tr><td>ربط DOI / ISBN</td><td>✅ ممتاز</td><td>✅ تلقائي</td><td>✅ يدوي</td><td>✅ يدوي</td></tr>
+          <tr><td>الأولوية للباحث</td><td style="color:var(--orcid-green);font-weight:900">الأولى دائماً</td><td style="color:var(--scholar-blue);font-weight:700">الثانية</td><td style="color:var(--rg-teal);font-weight:700">الثالثة</td><td style="color:var(--academia-blue);font-weight:700">الرابعة</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer" style="background:var(--mint);color:var(--dark-teal)">
+      <span>🔑</span><strong>كل منصة لها دور مختلف — الأفضل استخدام الأربعة معاً بشكل متكامل</strong>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: INTEGRATION -->
+  <div class="slide" id="slide-10">
+    <div style="background:var(--dark-teal);color:var(--white);padding:28px 60px 16px;flex-shrink:0">
+      <div style="font-size:clamp(22px,3vw,32px);font-weight:900" class="animate-1">استراتيجية التكامل بين المنصات</div>
+      <div style="font-size:14px;color:var(--mint);margin-top:4px" class="animate-2">ORCID كمحور مركزي يربط جميع منصاتك</div>
+    </div>
+    <div class="slide-content" style="background:var(--dark-teal)">
+      <div style="display:grid;grid-template-columns:280px 1fr;gap:24px;height:100%">
+        <!-- Diagram -->
+        <div class="animate-1" style="position:relative;display:flex;align-items:center;justify-content:center">
+          <div style="position:relative;width:260px;height:260px">
+            <!-- Center -->
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100px;height:100px;border-radius:50%;background:var(--orcid-green);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--white);font-weight:900;font-size:14px;z-index:2;box-shadow:0 0 0 12px rgba(166,206,57,0.2)">
+              iD<br><span style="font-size:10px;font-weight:400;opacity:0.85">المركز</span>
+            </div>
+            <!-- Scholar -->
+            <div style="position:absolute;top:10px;left:50%;transform:translateX(-50%);width:90px;height:50px;border-radius:10px;background:var(--scholar-blue);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:11px;font-weight:700">Scholar</div>
+            <!-- RG -->
+            <div style="position:absolute;top:50%;right:0;transform:translateY(-50%);width:90px;height:50px;border-radius:10px;background:var(--rg-teal);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:11px;font-weight:700">ResearchGate</div>
+            <!-- Academia -->
+            <div style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:90px;height:50px;border-radius:10px;background:var(--academia-blue);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:11px;font-weight:700">Academia</div>
+          </div>
+        </div>
+        <!-- Steps -->
+        <div class="animate-2" style="display:flex;flex-direction:column;gap:12px;justify-content:center">
+          <div style="font-size:14px;font-weight:700;color:var(--mint);margin-bottom:4px">ترتيب الربط الموصى به:</div>
+          <div class="check-item" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.1)">
+            <div class="check-dot bg-orcid" style="min-width:24px">١</div>
+            <span style="color:var(--white)">أنشئ ORCID iD أولاً وخصص رقم ORCID iD الفريد</span>
+          </div>
+          <div class="check-item" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.1)">
+            <div class="check-dot bg-scholar" style="min-width:24px">٢</div>
+            <span style="color:var(--white)">اربط Google Scholar مع ORCID عبر إعدادات الملف</span>
+          </div>
+          <div class="check-item" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.1)">
+            <div class="check-dot bg-rg" style="min-width:24px">٣</div>
+            <span style="color:var(--white)">أضف ORCID iD في ملف ResearchGate بشكل بارز</span>
+          </div>
+          <div class="check-item" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.1)">
+            <div class="check-dot bg-academia" style="min-width:24px">٤</div>
+            <span style="color:var(--white)">أدرج ORCID في ملف Academia.edu وكل نشر جديد</span>
+          </div>
+          <div class="check-item" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.1)">
+            <div class="check-dot bg-gold" style="min-width:24px">٥</div>
+            <span style="color:var(--white)">استخدم ORCID عند كل تقديم للنشر في المجلات</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer" style="background:rgba(2,195,154,0.15);color:var(--mint);background:var(--teal)">
+      <span>🔗</span><strong style="color:var(--white)">الترتيب: ① ORCID → ② Scholar → ③ ResearchGate → ④ Academia</strong>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: ACTION PLAN -->
+  <div class="slide" id="slide-11">
+    <div class="slide-header gold">
+      <div class="sh-accent" style="background:rgba(255,255,255,0.5)"></div>
+      <div><div class="sh-title">خطة العمل: من الصفر إلى الهوية الرقمية الكاملة</div><div class="sh-sub">4 أسابيع — خطوة بخطوة</div></div>
+    </div>
+    <div class="slide-content">
+      <div class="card-grid animate-1" style="grid-template-columns:repeat(4,1fr);grid-template-rows:1fr">
+        <div class="week-card animate-1">
+          <div class="week-header bg-orcid">الأسبوع الأول — ORCID</div>
+          <div class="week-body">
+            <div class="week-task"><span>✅</span> سجّل في orcid.org</div>
+            <div class="week-task"><span>✅</span> أكمل ملفك الشخصي كاملاً</div>
+            <div class="week-task"><span>✅</span> أضف مؤسستك وتخصصك</div>
+            <div class="week-task"><span>✅</span> أضف منشوراتك السابقة</div>
+          </div>
+        </div>
+        <div class="week-card animate-2">
+          <div class="week-header bg-scholar">الأسبوع الثاني — Scholar</div>
+          <div class="week-body">
+            <div class="week-task"><span>✅</span> أنشئ ملفك الشخصي</div>
+            <div class="week-task"><span>✅</span> راجع المنشورات التلقائية</div>
+            <div class="week-task"><span>✅</span> فعّل التنبيهات والإشعارات</div>
+            <div class="week-task"><span>✅</span> اربط مع ORCID</div>
+          </div>
+        </div>
+        <div class="week-card animate-3">
+          <div class="week-header bg-rg">الأسبوع الثالث — ResearchGate</div>
+          <div class="week-body">
+            <div class="week-task"><span>✅</span> أكمل الملف الاحترافي</div>
+            <div class="week-task"><span>✅</span> ارفع جميع أبحاثك</div>
+            <div class="week-task"><span>✅</span> أضف ORCID للملف</div>
+            <div class="week-task"><span>✅</span> ابدأ التواصل والمتابعة</div>
+          </div>
+        </div>
+        <div class="week-card animate-4">
+          <div class="week-header bg-academia">الأسبوع الرابع — التكامل</div>
+          <div class="week-body">
+            <div class="week-task"><span>✅</span> سجّل في Academia.edu</div>
+            <div class="week-task"><span>✅</span> ارفع أبحاثك ومستخلصاتك</div>
+            <div class="week-task"><span>✅</span> اربط جميع المنصات بـ ORCID</div>
+            <div class="week-task"><span>✅</span> ضع ORCID في توقيع الإيميل</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer" style="background:var(--light-gray);color:var(--dark-teal)">
+      <span>✅</span><span>بعد <strong>4 أسابيع</strong> فقط ستمتلك هوية رقمية أكاديمية احترافية كاملة ومتكاملة</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 12: CHALLENGES -->
+  <div class="slide" id="slide-12">
+    <div class="slide-header dark">
+      <div class="sh-accent bg-gold"></div>
+      <div><div class="sh-title">التحديات الشائعة وحلولها</div></div>
+    </div>
+    <div class="slide-content animate-1">
+      <div style="margin-bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;font-weight:700">
+        <div style="text-align:center;color:#C0392B;padding:8px;background:#FFF5F5;border-radius:8px">🔴 المشكلة</div>
+        <div style="text-align:center;color:#0D6E4C;padding:8px;background:#F0FFF9;border-radius:8px">✅ الحل</div>
+      </div>
+      <div class="challenge-item"><div class="challenge-problem">🔴 تكرار الأسماء وسوء النسب</div><div class="challenge-solution">استخدم ORCID iD كمعرف دائم لا يتكرر أبداً</div></div>
+      <div class="challenge-item"><div class="challenge-problem">🔴 منشورات ناقصة أو خاطئة</div><div class="challenge-solution">تحقق من DOI وأضف المنشورات يدوياً عند الحاجة</div></div>
+      <div class="challenge-item"><div class="challenge-problem">🔴 اقتباسات مكررة في Scholar</div><div class="challenge-solution">دمج النسخ المتعددة من نفس البحث في Scholar</div></div>
+      <div class="challenge-item"><div class="challenge-problem">🔴 ضعف التفاعل في ResearchGate</div><div class="challenge-solution">ارفع PDF كامل + اكتب ملخصاً ممتعاً لكل بحث</div></div>
+      <div class="challenge-item"><div class="challenge-problem">🔴 عدم التزامن بين المنصات</div><div class="challenge-solution">استخدم ORCID كمصدر موحد واربط بقية المنصات به</div></div>
+    </div>
+    <div class="slide-footer" style="background:var(--light-gray);color:var(--dark-teal)">
+      <span>💬</span><span>كل تحدٍّ له حل — <strong>التسجيل والمتابعة المنتظمة</strong> هما مفتاح النجاح</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 13: BEST PRACTICES -->
+  <div class="slide" id="slide-13">
+    <div class="slide-header teal">
+      <div class="sh-accent bg-mint"></div>
+      <div><div class="sh-title">✨ أفضل الممارسات لبناء هوية رقمية قوية</div></div>
+    </div>
+    <div class="slide-content">
+      <div class="card-grid animate-1" style="grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)">
+        <div class="practice-card animate-1"><div class="practice-num bg-teal">01</div><div><div style="font-weight:700;font-size:14px;color:var(--dark-gray);margin-bottom:4px">📝 اسم موحد في كل المنصات</div><div style="font-size:12px;color:var(--mid-gray)">الانتظام في كتابة الاسم يبني الهوية الرقمية ويمنع التشتت</div></div></div>
+        <div class="practice-card animate-2"><div class="practice-num bg-light-teal" style="background:var(--light-teal)">02</div><div><div style="font-weight:700;font-size:14px;color:var(--dark-gray);margin-bottom:4px">🔄 تحديث فور كل نشر</div><div style="font-size:12px;color:var(--mid-gray)">حدّث ملفاتك فور نشر بحث جديد — التحديث المستمر أساسي</div></div></div>
+        <div class="practice-card animate-3"><div class="practice-num bg-mint">03</div><div><div style="font-weight:700;font-size:14px;color:var(--dark-gray);margin-bottom:4px">📧 ORCID في توقيع الإيميل</div><div style="font-size:12px;color:var(--mid-gray)">أضف ORCID iD في توقيع بريدك وورقتك البحثية دائماً</div></div></div>
+        <div class="practice-card animate-4"><div class="practice-num bg-scholar">04</div><div><div style="font-weight:700;font-size:14px;color:var(--dark-gray);margin-bottom:4px">✍️ ملخص جذاب لكل بحث</div><div style="font-size:12px;color:var(--mid-gray)">اكتب ملخصاً جذاباً لكل بحث — يزيد المشاهدات والتحميلات</div></div></div>
+        <div class="practice-card animate-5"><div class="practice-num bg-orcid">05</div><div><div style="font-weight:700;font-size:14px;color:var(--dark-gray);margin-bottom:4px">🔔 تفعيل تنبيهات الاقتباس</div><div style="font-size:12px;color:var(--mid-gray)">فعّل إشعارات الاقتباس في Scholar لمتابعة تأثيرك</div></div></div>
+        <div class="practice-card animate-6"><div class="practice-num bg-gold">06</div><div><div style="font-weight:700;font-size:14px;color:var(--dark-gray);margin-bottom:4px">🤝 تفاعل أسبوعي</div><div style="font-size:12px;color:var(--mid-gray)">تفاعل مع باحثين في مجالك على ResearchGate أسبوعياً</div></div></div>
+      </div>
+    </div>
+    <div class="slide-footer" style="background:var(--teal);color:var(--white)">
+      <span>🏆</span><span>الهوية القوية لا تبنى في يوم — بل <strong>تنمو بالتحديث المستمر والتفاعل</strong></span>
+    </div>
+  </div>
+
+  <!-- SLIDE 14: RESOURCES -->
+  <div class="slide" id="slide-14">
+    <div class="slide-header dark">
+      <div class="sh-accent bg-mint"></div>
+      <div><div class="sh-title">مصادر تعليمية وروابط مباشرة</div></div>
+    </div>
+    <div class="slide-content">
+      <div class="card-grid animate-1" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">
+        <div class="resource-card animate-1">
+          <div class="resource-header bg-orcid">🆔 ORCID</div>
+          <div class="resource-links">
+            <a href="https://orcid.org" target="_blank" class="resource-link">🔗 orcid.org — التسجيل المجاني</a>
+            <a href="https://support.orcid.org" target="_blank" class="resource-link">🔗 support.orcid.org — المساعدة والدعم</a>
+            <a href="https://orcid.org/resources" target="_blank" class="resource-link">🔗 orcid.org/resources — موارد تعليمية</a>
+          </div>
+        </div>
+        <div class="resource-card animate-2">
+          <div class="resource-header bg-scholar">🔍 Google Scholar</div>
+          <div class="resource-links">
+            <a href="https://scholar.google.com" target="_blank" class="resource-link">🔗 scholar.google.com — إنشاء الملف</a>
+            <a href="https://scholar.google.com/intl/ar/scholar/help.html" target="_blank" class="resource-link">🔗 المساعدة باللغة العربية</a>
+          </div>
+        </div>
+        <div class="resource-card animate-3">
+          <div class="resource-header bg-rg">🔬 ResearchGate</div>
+          <div class="resource-links">
+            <a href="https://www.researchgate.net" target="_blank" class="resource-link">🔗 researchgate.net — التسجيل والملف</a>
+            <a href="https://explore.researchgate.net" target="_blank" class="resource-link">🔗 explore.researchgate.net — دليل الاستخدام</a>
+          </div>
+        </div>
+        <div class="resource-card animate-4">
+          <div class="resource-header bg-academia">🎓 Academia.edu</div>
+          <div class="resource-links">
+            <a href="https://www.academia.edu" target="_blank" class="resource-link">🔗 academia.edu — التسجيل والنشر</a>
+            <a href="https://www.academia.edu/help" target="_blank" class="resource-link">🔗 academia.edu/help — مركز المساعدة</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer" style="background:var(--light-gray);color:var(--dark-teal)">
+      <span>📌</span><span>احفظ هذه الروابط في مفضلتك — <strong>جميع الروابط قابلة للضغط مباشرة</strong></span>
+    </div>
+  </div>
+
+  <!-- SLIDE 15: CONCLUSION -->
+  <div class="slide" id="slide-15">
+    <div class="conclusion-content">
+      <div class="conclusion-left">
+        <div class="c-big-title animate-1">ابدأ اليوم!</div>
+        <div class="c-sub animate-2">هويتك الأكاديمية تنتظرك</div>
+        <div style="width:60px;height:3px;background:linear-gradient(90deg,var(--mint),transparent);margin-bottom:24px" class="animate-3"></div>
+        <div class="c-step animate-3"><div class="c-step-num">١</div><span>أنشئ ORCID iD كأولوية قصوى</span></div>
+        <div class="c-step animate-4"><div class="c-step-num">٢</div><span>ابنِ ملفك في Google Scholar</span></div>
+        <div class="c-step animate-5"><div class="c-step-num">٣</div><span>انضم لـ ResearchGate وتواصل</span></div>
+        <div class="c-step animate-6"><div class="c-step-num">٤</div><span>انشر على Academia.edu</span></div>
+        <div class="c-step" style="animation-delay:0.7s"><div class="c-step-num">٥</div><span>اربط الجميع وحدّث بانتظام</span></div>
+      </div>
+      <div class="conclusion-right animate-2">
+        <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:8px">المنصات الأربع:</div>
+        <div class="c-platform-stat">
+          <div class="cps-color bg-orcid"></div>
+          <div><div class="cps-name">ORCID</div><div class="cps-desc">المعرف الدائم الفريد</div></div>
+        </div>
+        <div class="c-platform-stat">
+          <div class="cps-color bg-scholar"></div>
+          <div><div class="cps-name">Google Scholar</div><div class="cps-desc">h-index & Citations</div></div>
+        </div>
+        <div class="c-platform-stat">
+          <div class="cps-color bg-rg"></div>
+          <div><div class="cps-name">ResearchGate</div><div class="cps-desc">RG Score & التواصل</div></div>
+        </div>
+        <div class="c-platform-stat">
+          <div class="cps-color bg-academia"></div>
+          <div><div class="cps-name">Academia.edu</div><div class="cps-desc">النشر والانتشار</div></div>
+        </div>
+        <div style="margin-top:8px;padding:14px;background:rgba(2,195,154,0.1);border:1px solid rgba(2,195,154,0.2);border-radius:12px;text-align:center">
+          <div style="font-size:11px;color:rgba(255,255,255,0.5)">إنتاج</div>
+          <div style="font-size:15px;font-weight:700;color:var(--mint);margin-top:2px">مجلة تدبر</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.6)">خبرات طيبة</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px">2026</div>
+        </div>
+      </div>
+    </div>
+    <div style="height:4px;background:linear-gradient(90deg,var(--mint),var(--teal),var(--orcid-green),var(--scholar-blue));flex-shrink:0"></div>
+  </div>
+
+</div>
+
+<!-- NAVIGATION -->
+<div id="nav">
+  <button class="nav-btn" id="prev-btn" onclick="changeSlide(-1)" disabled>→</button>
+  <div class="progress-dots" id="dots"></div>
+  <div id="slide-counter">1 / 15</div>
+  <button class="nav-btn" id="next-btn" onclick="changeSlide(1)">←</button>
+</div>
+
+<script>
+  const TOTAL = 15;
+  let current = 1;
+  let isAnimating = false;
+
+  // Build dots
+  const dotsEl = document.getElementById('dots');
+  for (let i = 1; i <= TOTAL; i++) {
+    const d = document.createElement('div');
+    d.className = 'pdot' + (i === 1 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  }
+
+  function updateUI() {
+    document.getElementById('slide-counter').textContent = current + ' / ' + TOTAL;
+    document.getElementById('slide-number').textContent = current + ' / ' + TOTAL;
+    document.getElementById('prev-btn').disabled = current === 1;
+    document.getElementById('next-btn').disabled = current === TOTAL;
+    document.querySelectorAll('.pdot').forEach((d, i) => {
+      d.classList.toggle('active', i + 1 === current);
+    });
+  }
+
+  function goTo(n) {
+    if (isAnimating || n === current || n < 1 || n > TOTAL) return;
+    isAnimating = true;
+
+    const oldSlide = document.getElementById('slide-' + current);
+    const newSlide = document.getElementById('slide-' + n);
+
+    oldSlide.classList.add('exit');
+    oldSlide.classList.remove('active');
+
+    setTimeout(() => {
+      oldSlide.classList.remove('exit');
+      newSlide.classList.add('active');
+      current = n;
+      updateUI();
+      setTimeout(() => { isAnimating = false; }, 650);
+    }, 150);
+  }
+
+  function changeSlide(dir) { goTo(current + dir); }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') changeSlide(1);
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') changeSlide(-1);
+    else if (e.key === 'Home') goTo(1);
+    else if (e.key === 'End') goTo(TOTAL);
+  });
+
+  // Touch swipe
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) changeSlide(diff > 0 ? 1 : -1);
+  });
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+      document.getElementById('fullscreen-btn').textContent = '✕ خروج';
+    } else {
+      document.exitFullscreen();
+      document.getElementById('fullscreen-btn').textContent = '⛶ ملء الشاشة';
+    }
+  }
+
+  updateUI();
+</script>
+
+<!-- ================================================================
+     FLOATING ACTION BAR
+================================================================ -->
+<div id="fab-bar">
+  <button class="fab-btn" id="fab-pretest" onclick="openPanel('pre-test')" title="الاختبار القبلي">
+    <span class="fab-icon">📋</span><span class="fab-label">قبلي</span>
+  </button>
+  <button class="fab-btn" id="fab-posttest" onclick="openPanel('post-test')" title="الاختبار البعدي">
+    <span class="fab-icon">✅</span><span class="fab-label">بعدي</span>
+  </button>
+  <button class="fab-btn" id="fab-impact" onclick="openPanel('impact')" title="مقياس الأثر">
+    <span class="fab-icon">📊</span><span class="fab-label">الأثر</span>
+  </button>
+  <button class="fab-btn" id="fab-interact" onclick="openPanel('interact')" title="التفاعل">
+    <span class="fab-icon">💬</span><span class="fab-label">تفاعل</span>
+  </button>
+  <button class="fab-btn" id="fab-trainer" onclick="openPanel('trainer')" title="لوحة المدرب">
+    <span class="fab-icon">🎓</span><span class="fab-label">المدرب</span>
+  </button>
+</div>
+
+<!-- ================================================================
+     OVERLAY BACKDROP
+================================================================ -->
+<div id="overlay" onclick="closePanel()"></div>
+
+<!-- ================================================================
+     PANEL: PRE-TEST
+================================================================ -->
+<div class="panel" id="panel-pre-test">
+  <div class="panel-header" style="background:var(--dark-teal)">
+    <div>
+      <div class="panel-title">📋 الاختبار القبلي</div>
+      <div class="panel-sub">قبل بدء الدورة — قيّم معرفتك الحالية</div>
+    </div>
+    <button class="panel-close" onclick="closePanel()">✕</button>
+  </div>
+  <div class="panel-body" id="pretest-body">
+    <div id="pretest-intro" class="test-intro">
+      <div class="test-intro-icon">📋</div>
+      <div class="test-intro-title">مرحباً بك في الاختبار القبلي</div>
+      <div class="test-intro-desc">10 أسئلة لقياس مستواك الحالي في برامج الباحثين الدولية.<br>لا تقلق — هذا ليس للتقييم، بل لمعرفة نقطة انطلاقك!</div>
+      <div class="test-meta-row">
+        <div class="test-meta-item"><span>⏱️</span> 5 دقائق</div>
+        <div class="test-meta-item"><span>❓</span> 10 أسئلة</div>
+        <div class="test-meta-item"><span>🎯</span> اختيار من متعدد</div>
+      </div>
+      <div style="margin:16px 0 8px;font-size:13px;color:var(--mid-gray)">أدخل اسمك للبدء:</div>
+      <input type="text" id="pretest-name" placeholder="الاسم الكامل (اختياري)" class="name-input">
+      <button class="start-btn" onclick="startTest('pre')">ابدأ الاختبار القبلي ←</button>
+    </div>
+    <div id="pretest-questions" style="display:none"></div>
+    <div id="pretest-result" style="display:none"></div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PANEL: POST-TEST
+================================================================ -->
+<div class="panel" id="panel-post-test">
+  <div class="panel-header" style="background:linear-gradient(135deg,var(--teal),var(--mint))">
+    <div>
+      <div class="panel-title">✅ الاختبار البعدي</div>
+      <div class="panel-sub">بعد انتهاء الدورة — قس ما اكتسبته</div>
+    </div>
+    <button class="panel-close" onclick="closePanel()">✕</button>
+  </div>
+  <div class="panel-body" id="posttest-body">
+    <div id="posttest-intro" class="test-intro">
+      <div class="test-intro-icon">🏆</div>
+      <div class="test-intro-title">الاختبار البعدي</div>
+      <div class="test-intro-desc">نفس الأسئلة — ولكن بعد تعلمك! قارن نتيجتك الآن بالنتيجة السابقة وشاهد تقدمك.</div>
+      <div class="test-meta-row">
+        <div class="test-meta-item"><span>⏱️</span> 5 دقائق</div>
+        <div class="test-meta-item"><span>❓</span> 10 أسئلة</div>
+        <div class="test-meta-item"><span>📈</span> مع مقارنة التقدم</div>
+      </div>
+      <div id="pretest-score-reminder" style="display:none;margin:14px 0;padding:12px 16px;background:rgba(2,195,154,0.1);border:1px solid rgba(2,195,154,0.3);border-radius:10px;font-size:13px;color:var(--dark-teal);text-align:center"></div>
+      <input type="text" id="posttest-name" placeholder="الاسم الكامل (اختياري)" class="name-input">
+      <button class="start-btn" style="background:linear-gradient(135deg,var(--teal),var(--mint))" onclick="startTest('post')">ابدأ الاختبار البعدي ←</button>
+    </div>
+    <div id="posttest-questions" style="display:none"></div>
+    <div id="posttest-result" style="display:none"></div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PANEL: IMPACT SCALE
+================================================================ -->
+<div class="panel" id="panel-impact">
+  <div class="panel-header" style="background:linear-gradient(135deg,#7C3AED,#A855F7)">
+    <div>
+      <div class="panel-title">📊 مقياس أثر الدورة</div>
+      <div class="panel-sub">قيّم تأثير الدورة على معرفتك ومهاراتك</div>
+    </div>
+    <button class="panel-close" onclick="closePanel()">✕</button>
+  </div>
+  <div class="panel-body" id="impact-body">
+    <div id="impact-form">
+      <div class="impact-section-title">🎯 المحاور الأساسية للتقييم</div>
+      <div class="impact-subtitle">اسحب المؤشر أو اضغط على الرقم المناسب (1 = ضعيف جداً، 5 = ممتاز)</div>
+
+      <div id="impact-items"></div>
+
+      <div class="impact-section-title" style="margin-top:20px">💬 تقييم نوعي</div>
+      <div class="qualitative-grid" id="qualitative-grid">
+        <div class="qual-item">
+          <div class="qual-label">أكثر شيء استفدت منه:</div>
+          <textarea class="qual-textarea" id="q-benefit" placeholder="اكتب هنا..."></textarea>
+        </div>
+        <div class="qual-item">
+          <div class="qual-label">ما الذي تريد معرفة المزيد عنه؟</div>
+          <textarea class="qual-textarea" id="q-more" placeholder="اكتب هنا..."></textarea>
+        </div>
+        <div class="qual-item">
+          <div class="qual-label">مقترحاتك لتحسين الدورة:</div>
+          <textarea class="qual-textarea" id="q-improve" placeholder="اكتب هنا..."></textarea>
+        </div>
+        <div class="qual-item">
+          <div class="qual-label">هل ستوصي بهذه الدورة لزملائك؟</div>
+          <div class="recommend-btns" id="recommend-btns">
+            <button class="rec-btn" data-val="بالتأكيد نعم">👍 بالتأكيد نعم</button>
+            <button class="rec-btn" data-val="ربما">🤔 ربما</button>
+            <button class="rec-btn" data-val="لا أعلم">😐 لا أعلم</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="start-btn" style="background:linear-gradient(135deg,#7C3AED,#A855F7);margin-top:8px" onclick="submitImpact()">إرسال التقييم 📊</button>
+    </div>
+    <div id="impact-result" style="display:none"></div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PANEL: INTERACTION (Trainee)
+================================================================ -->
+<div class="panel" id="panel-interact">
+  <div class="panel-header" style="background:linear-gradient(135deg,var(--scholar-blue),#1a56cc)">
+    <div>
+      <div class="panel-title">💬 غرفة التفاعل</div>
+      <div class="panel-sub">أسئلة · إجابات · تصويت · استفسارات</div>
+    </div>
+    <button class="panel-close" onclick="closePanel()">✕</button>
+  </div>
+  <div class="panel-body" style="padding:0;display:flex;flex-direction:column;height:calc(100% - 72px)">
+    <div class="interact-tabs">
+      <button class="itab active" onclick="switchTab('questions')">❓ أسئلتي</button>
+      <button class="itab" onclick="switchTab('poll')">📊 تصويت</button>
+      <button class="itab" onclick="switchTab('emoji')">🎭 تعبير</button>
+      <button class="itab" onclick="switchTab('notes')">📝 ملاحظاتي</button>
+    </div>
+
+    <!-- Tab: Questions -->
+    <div class="itab-content active" id="tab-questions">
+      <div class="interact-name-row">
+        <input type="text" id="q-name" placeholder="اسمك (اختياري)" class="small-input">
+      </div>
+      <div class="q-input-row">
+        <textarea id="q-text" class="q-textarea" placeholder="اكتب سؤالك أو استفسارك هنا..."></textarea>
+        <div class="q-type-row">
+          <select id="q-type" class="q-select">
+            <option value="سؤال">❓ سؤال</option>
+            <option value="استفسار">💡 استفسار</option>
+            <option value="تعليق">💬 تعليق</option>
+            <option value="مقترح">✍️ مقترح</option>
+          </select>
+          <button class="send-btn" onclick="sendQuestion()">إرسال ←</button>
+        </div>
+      </div>
+      <div class="questions-feed" id="questions-feed">
+        <div class="feed-empty">لا توجد أسئلة بعد. كن الأول!</div>
+      </div>
+    </div>
+
+    <!-- Tab: Poll -->
+    <div class="itab-content" id="tab-poll">
+      <div id="poll-area" style="padding:16px;flex:1;overflow-y:auto"></div>
+    </div>
+
+    <!-- Tab: Emoji Reactions -->
+    <div class="itab-content" id="tab-emoji">
+      <div style="padding:20px;text-align:center">
+        <div style="font-size:14px;color:var(--mid-gray);margin-bottom:20px">أرسل تفاعلك للمدرب الآن!</div>
+        <div class="emoji-grid">
+          <button class="emoji-btn" onclick="sendEmoji('👍','أفهم')" title="أفهم">👍<span>أفهم</span></button>
+          <button class="emoji-btn" onclick="sendEmoji('🤔','لا أفهم')" title="لا أفهم">🤔<span>لا أفهم</span></button>
+          <button class="emoji-btn" onclick="sendEmoji('🐢','أبطئ')" title="أبطئ">🐢<span>أبطئ</span></button>
+          <button class="emoji-btn" onclick="sendEmoji('🚀','أسرع')" title="أسرع">🚀<span>أسرع</span></button>
+          <button class="emoji-btn" onclick="sendEmoji('👏','ممتاز')" title="ممتاز">👏<span>ممتاز</span></button>
+          <button class="emoji-btn" onclick="sendEmoji('❓','سؤال')" title="عندي سؤال">❓<span>سؤال</span></button>
+          <button class="emoji-btn" onclick="sendEmoji('💡','فكرة')" title="فكرة">💡<span>فكرة</span></button>
+          <button class="emoji-btn" onclick="sendEmoji('☕','استراحة')" title="استراحة">☕<span>استراحة</span></button>
+        </div>
+        <div id="emoji-sent-msg" style="margin-top:16px;display:none;padding:10px 16px;background:rgba(2,195,154,0.1);border-radius:10px;font-size:13px;color:var(--teal)"></div>
+        <div style="margin-top:20px;font-size:12px;color:var(--mid-gray)">آخر التفاعلات المرسلة:</div>
+        <div id="emoji-log" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center"></div>
+      </div>
+    </div>
+
+    <!-- Tab: Notes -->
+    <div class="itab-content" id="tab-notes">
+      <div style="padding:16px;display:flex;flex-direction:column;gap:10px;height:100%">
+        <div style="font-size:13px;color:var(--mid-gray)">📝 دوّن ملاحظاتك أثناء الدورة — تُحفظ تلقائياً</div>
+        <textarea id="my-notes" class="notes-area" placeholder="اكتب ملاحظاتك هنا...&#10;&#10;مثال:&#10;- ORCID مجاني للباحثين&#10;- h-index يقيس..."></textarea>
+        <div style="display:flex;gap:8px">
+          <button class="small-action-btn" onclick="copyNotes()">📋 نسخ</button>
+          <button class="small-action-btn" onclick="clearNotes()" style="background:rgba(239,68,68,0.1);color:#EF4444;border-color:rgba(239,68,68,0.2)">🗑️ مسح</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PANEL: TRAINER DASHBOARD
+================================================================ -->
+<div class="panel panel-wide" id="panel-trainer">
+  <div class="panel-header" style="background:linear-gradient(135deg,#1E293B,#334155)">
+    <div>
+      <div class="panel-title">🎓 لوحة المدرب</div>
+      <div class="panel-sub">إدارة الجلسة التدريبية بالكامل</div>
+    </div>
+    <button class="panel-close" onclick="closePanel()">✕</button>
+  </div>
+  <div class="panel-body" style="padding:0;display:flex;flex-direction:column;height:calc(100% - 72px)">
+    <div class="interact-tabs" style="border-color:rgba(255,255,255,0.1)">
+      <button class="itab active" style="color:var(--white)" onclick="switchTrainerTab('overview')">📈 نظرة عامة</button>
+      <button class="itab" style="color:var(--white)" onclick="switchTrainerTab('questions')">❓ الأسئلة</button>
+      <button class="itab" style="color:var(--white)" onclick="switchTrainerTab('polls')">📊 تصويت</button>
+      <button class="itab" style="color:var(--white)" onclick="switchTrainerTab('results')">🏆 النتائج</button>
+    </div>
+
+    <!-- Trainer Tab: Overview -->
+    <div class="trainer-tab-content active" id="trainer-tab-overview">
+      <div style="padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="trainer-stat-card">
+          <div class="tsc-num" id="t-participants">0</div>
+          <div class="tsc-label">مشارك</div>
+        </div>
+        <div class="trainer-stat-card">
+          <div class="tsc-num" id="t-questions-count">0</div>
+          <div class="tsc-label">سؤال وصل</div>
+        </div>
+        <div class="trainer-stat-card">
+          <div class="tsc-num" id="t-pretest-avg">—</div>
+          <div class="tsc-label">متوسط القبلي</div>
+        </div>
+        <div class="trainer-stat-card">
+          <div class="tsc-num" id="t-posttest-avg">—</div>
+          <div class="tsc-label">متوسط البعدي</div>
+        </div>
+      </div>
+
+      <div style="padding:0 16px 16px">
+        <div style="font-size:13px;font-weight:700;color:var(--dark-gray);margin-bottom:10px">⚡ التفاعلات الحية</div>
+        <div id="trainer-emoji-live" style="display:flex;flex-wrap:wrap;gap:8px;min-height:44px;padding:10px;background:var(--off-white);border-radius:10px;border:1px solid var(--light-gray)">
+          <div style="font-size:12px;color:var(--mid-gray);align-self:center">لا تفاعلات بعد...</div>
+        </div>
+
+        <div style="font-size:13px;font-weight:700;color:var(--dark-gray);margin:14px 0 8px">⏱️ توقيت الجلسة</div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <div id="session-timer" style="font-size:28px;font-weight:900;color:var(--dark-teal);font-variant-numeric:tabular-nums">00:00:00</div>
+          <button class="small-action-btn" onclick="toggleTimer()" id="timer-btn">▶ ابدأ</button>
+          <button class="small-action-btn" onclick="resetTimer()" style="background:rgba(239,68,68,0.1);color:#EF4444;border-color:rgba(239,68,68,0.2)">↺ إعادة</button>
+        </div>
+
+        <div style="font-size:13px;font-weight:700;color:var(--dark-gray);margin:14px 0 8px">📢 أرسل إشعاراً للمتدربين</div>
+        <div style="display:flex;gap:8px">
+          <input type="text" id="trainer-msg" placeholder="رسالة للمتدربين..." class="small-input" style="flex:1">
+          <button class="send-btn" onclick="sendTrainerMsg()">إرسال</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trainer Tab: Questions -->
+    <div class="trainer-tab-content" id="trainer-tab-questions" style="padding:16px;overflow-y:auto">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div style="font-size:14px;font-weight:700;color:var(--dark-gray)">الأسئلة الواردة</div>
+        <button class="small-action-btn" onclick="clearQuestions()">🗑️ مسح الكل</button>
+      </div>
+      <div id="trainer-questions-list">
+        <div class="feed-empty">لا أسئلة واردة بعد</div>
+      </div>
+    </div>
+
+    <!-- Trainer Tab: Polls -->
+    <div class="trainer-tab-content" id="trainer-tab-polls" style="padding:16px;overflow-y:auto">
+      <div style="font-size:14px;font-weight:700;color:var(--dark-gray);margin-bottom:12px">إنشاء تصويت جديد</div>
+      <input type="text" id="poll-question" placeholder="سؤال التصويت..." class="name-input" style="margin-bottom:8px">
+      <div id="poll-options-container">
+        <input type="text" class="name-input poll-opt" placeholder="الخيار الأول" style="margin-bottom:6px">
+        <input type="text" class="name-input poll-opt" placeholder="الخيار الثاني" style="margin-bottom:6px">
+        <input type="text" class="name-input poll-opt" placeholder="الخيار الثالث (اختياري)" style="margin-bottom:6px">
+        <input type="text" class="name-input poll-opt" placeholder="الخيار الرابع (اختياري)" style="margin-bottom:6px">
+      </div>
+      <button class="start-btn" style="background:linear-gradient(135deg,var(--scholar-blue),#1a56cc);margin-top:4px" onclick="launchPoll()">🚀 إطلاق التصويت</button>
+
+      <div style="font-size:13px;font-weight:700;color:var(--dark-gray);margin:16px 0 8px">📊 نتائج التصويت الحالي</div>
+      <div id="poll-results-trainer">
+        <div class="feed-empty">لم يُطلق تصويت بعد</div>
+      </div>
+    </div>
+
+    <!-- Trainer Tab: Results -->
+    <div class="trainer-tab-content" id="trainer-tab-results" style="padding:16px;overflow-y:auto">
+      <div style="font-size:14px;font-weight:700;color:var(--dark-gray);margin-bottom:12px">📈 مقارنة القبلي والبعدي</div>
+      <div id="comparison-chart"></div>
+      <div style="font-size:13px;font-weight:700;color:var(--dark-gray);margin:16px 0 8px">📊 تقييمات مقياس الأثر</div>
+      <div id="impact-results-trainer">
+        <div class="feed-empty">لا تقييمات بعد</div>
+      </div>
+      <button class="small-action-btn" style="margin-top:12px" onclick="exportResults()">📥 تصدير النتائج</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     NOTIFICATION TOAST
+================================================================ -->
+<div id="toast-container"></div>
+
+<!-- ================================================================
+     STYLES FOR ALL NEW COMPONENTS
+================================================================ -->
+<style>
+/* FAB BAR */
+#fab-bar {
+  position: fixed;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 900;
+}
+
+.fab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: rgba(13,79,92,0.92);
+  border: 1px solid rgba(2,195,154,0.3);
+  border-radius: 12px;
+  padding: 10px 10px 8px;
+  cursor: pointer;
+  transition: all 0.25s;
+  color: var(--white);
+  min-width: 52px;
+  backdrop-filter: blur(10px);
+}
+
+.fab-btn:hover {
+  background: var(--teal);
+  border-color: var(--mint);
+  transform: translateX(4px) scale(1.05);
+  box-shadow: 0 4px 20px rgba(2,195,154,0.3);
+}
+
+.fab-icon { font-size: 20px; }
+.fab-label { font-size: 10px; color: rgba(255,255,255,0.8); font-family:'Cairo',sans-serif; }
+
+/* OVERLAY */
+#overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 950;
+}
+
+#overlay.active { display: block; }
+
+/* PANELS */
+.panel {
+  position: fixed;
+  top: 0;
+  right: -480px;
+  width: 460px;
+  height: 100vh;
+  background: var(--white);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.4s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: -8px 0 40px rgba(0,0,0,0.2);
+}
+
+.panel.open { right: 0; }
+.panel-wide { width: 520px; right: -540px; }
+
+.panel-header {
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  min-height: 72px;
+}
+
+.panel-title { font-size: 18px; font-weight: 800; color: var(--white); }
+.panel-sub { font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 2px; }
+
+.panel-close {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: var(--white);
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.panel-close:hover { background: rgba(255,255,255,0.3); }
+
+.panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  color: var(--dark-gray);
+  font-family: 'Cairo', sans-serif;
+}
+
+/* TEST INTRO */
+.test-intro {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.test-intro-icon { font-size: 52px; margin-bottom: 12px; }
+.test-intro-title { font-size: 20px; font-weight: 800; color: var(--dark-gray); margin-bottom: 10px; }
+.test-intro-desc { font-size: 13px; color: var(--mid-gray); line-height: 1.7; margin-bottom: 16px; }
+
+.test-meta-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.test-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 6px 12px;
+  background: var(--light-gray);
+  border-radius: 20px;
+  color: var(--dark-gray);
+}
+
+.name-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--light-gray);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: 'Cairo', sans-serif;
+  color: var(--dark-gray);
+  background: var(--off-white);
+  margin-bottom: 14px;
+  transition: border-color 0.2s;
+  text-align: right;
+}
+
+.name-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  background: var(--white);
+}
+
+.start-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--dark-teal), var(--teal));
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: 'Cairo', sans-serif;
+  cursor: pointer;
+  transition: all 0.25s;
+  margin-top: 4px;
+}
+
+.start-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(2,128,144,0.35); }
+
+/* QUESTION CARDS */
+.question-card {
+  background: var(--white);
+  border: 1.5px solid var(--light-gray);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.qc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.qc-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: var(--dark-teal);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.qc-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark-gray);
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.options-list { display: flex; flex-direction: column; gap: 8px; }
+
+.option-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--light-gray);
+  border-radius: 10px;
+  background: var(--off-white);
+  font-size: 13px;
+  font-family: 'Cairo', sans-serif;
+  color: var(--dark-gray);
+  cursor: pointer;
+  text-align: right;
+  transition: all 0.2s;
+}
+
+.option-btn:hover { border-color: var(--teal); background: rgba(2,128,144,0.05); }
+.option-btn.selected { border-color: var(--teal); background: rgba(2,128,144,0.1); color: var(--teal); font-weight: 700; }
+.option-btn.correct { border-color: var(--orcid-green); background: rgba(166,206,57,0.15); color: #5A8800; font-weight: 700; }
+.option-btn.wrong { border-color: #EF4444; background: rgba(239,68,68,0.1); color: #EF4444; }
+
+.qc-feedback {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  display: none;
+}
+
+.qc-feedback.correct-fb { background: rgba(166,206,57,0.15); color: #5A8800; }
+.qc-feedback.wrong-fb { background: rgba(239,68,68,0.1); color: #C0392B; }
+
+.test-nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--light-gray);
+}
+
+.test-progress {
+  font-size: 12px;
+  color: var(--mid-gray);
+}
+
+.progress-bar-wrap {
+  height: 4px;
+  background: var(--light-gray);
+  border-radius: 2px;
+  margin: 10px 0 16px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--mint));
+  border-radius: 2px;
+  transition: width 0.4s;
+}
+
+/* RESULT CARD */
+.result-card {
+  text-align: center;
+  padding: 20px 10px;
+}
+
+.result-big { font-size: 52px; margin-bottom: 8px; }
+.result-score { font-size: 40px; font-weight: 900; color: var(--dark-teal); }
+.result-label { font-size: 14px; color: var(--mid-gray); margin-top: 4px; }
+.result-msg { font-size: 15px; color: var(--dark-gray); margin: 16px 0; font-weight: 600; }
+
+.score-breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.sb-item {
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.sb-num { font-size: 22px; font-weight: 900; }
+.sb-label { font-size: 11px; color: var(--mid-gray); margin-top: 2px; }
+
+.comparison-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 10px 0;
+}
+
+/* IMPACT SCALE */
+.impact-section-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--dark-gray);
+  margin-bottom: 6px;
+}
+
+.impact-subtitle {
+  font-size: 12px;
+  color: var(--mid-gray);
+  margin-bottom: 14px;
+}
+
+.impact-item {
+  background: var(--off-white);
+  border: 1px solid var(--light-gray);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.impact-item-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dark-gray);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rating-stars {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.star-btn {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  border: 1.5px solid var(--light-gray);
+  background: var(--white);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--mid-gray);
+  font-family: 'Cairo', sans-serif;
+}
+
+.star-btn:hover { border-color: #7C3AED; color: #7C3AED; transform: scale(1.1); }
+.star-btn.active { background: #7C3AED; border-color: #7C3AED; color: var(--white); }
+
+.qualitative-grid { display: flex; flex-direction: column; gap: 10px; }
+
+.qual-item { }
+.qual-label { font-size: 12px; font-weight: 700; color: var(--dark-gray); margin-bottom: 5px; }
+
+.qual-textarea {
+  width: 100%;
+  height: 72px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--light-gray);
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: 'Cairo', sans-serif;
+  color: var(--dark-gray);
+  resize: none;
+  background: var(--off-white);
+  text-align: right;
+}
+
+.qual-textarea:focus { outline: none; border-color: #7C3AED; }
+
+.recommend-btns { display: flex; gap: 8px; }
+
+.rec-btn {
+  flex: 1;
+  padding: 9px;
+  border: 1.5px solid var(--light-gray);
+  border-radius: 10px;
+  background: var(--off-white);
+  font-size: 12px;
+  font-family: 'Cairo', sans-serif;
+  color: var(--dark-gray);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rec-btn:hover { border-color: #7C3AED; color: #7C3AED; }
+.rec-btn.active { background: #7C3AED; border-color: #7C3AED; color: var(--white); }
+
+/* INTERACT TABS */
+.interact-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--light-gray);
+  flex-shrink: 0;
+  background: var(--off-white);
+}
+
+.itab {
+  flex: 1;
+  padding: 12px 8px;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  font-family: 'Cairo', sans-serif;
+  color: var(--mid-gray);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.itab.active { color: var(--teal); border-bottom-color: var(--teal); font-weight: 700; }
+.itab:hover { color: var(--teal); }
+
+.itab-content { display: none; flex: 1; overflow-y: auto; }
+.itab-content.active { display: flex; flex-direction: column; }
+
+.interact-name-row { padding: 12px 16px 0; }
+
+.q-input-row { padding: 8px 16px; }
+
+.q-textarea {
+  width: 100%;
+  height: 80px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--light-gray);
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: 'Cairo', sans-serif;
+  color: var(--dark-gray);
+  resize: none;
+  background: var(--off-white);
+  text-align: right;
+  margin-bottom: 8px;
+}
+
+.q-textarea:focus { outline: none; border-color: var(--teal); }
+
+.q-type-row { display: flex; gap: 8px; }
+
+.q-select {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1.5px solid var(--light-gray);
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: 'Cairo', sans-serif;
+  color: var(--dark-gray);
+  background: var(--off-white);
+  text-align: right;
+}
+
+.q-select:focus { outline: none; border-color: var(--teal); }
+
+.send-btn {
+  padding: 8px 16px;
+  background: var(--teal);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Cairo', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.send-btn:hover { background: var(--dark-teal); }
+
+.questions-feed {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 16px 16px;
+}
+
+.feed-empty {
+  text-align: center;
+  padding: 30px;
+  font-size: 13px;
+  color: var(--mid-gray);
+}
+
+.q-feed-item {
+  background: var(--off-white);
+  border: 1px solid var(--light-gray);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  animation: fadeInUp 0.4s both;
+}
+
+.qfi-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.qfi-name { font-size: 12px; font-weight: 700; color: var(--teal); }
+.qfi-type { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: rgba(2,128,144,0.1); color: var(--teal); }
+.qfi-text { font-size: 13px; color: var(--dark-gray); line-height: 1.5; }
+
+.qfi-like-btn {
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid var(--light-gray);
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--mid-gray);
+  transition: all 0.2s;
+  font-family: 'Cairo', sans-serif;
+}
+
+.qfi-like-btn:hover { background: rgba(239,68,68,0.1); border-color: #EF4444; color: #EF4444; }
+.qfi-like-btn.liked { background: rgba(239,68,68,0.1); border-color: #EF4444; color: #EF4444; }
+
+/* EMOJI GRID */
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.emoji-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 8px;
+  border: 1.5px solid var(--light-gray);
+  border-radius: 12px;
+  background: var(--off-white);
+  cursor: pointer;
+  font-size: 26px;
+  transition: all 0.2s;
+  font-family: 'Cairo', sans-serif;
+}
+
+.emoji-btn span { font-size: 11px; color: var(--mid-gray); }
+.emoji-btn:hover { border-color: var(--teal); background: rgba(2,128,144,0.08); transform: scale(1.05); }
+
+.emoji-log-item {
+  padding: 4px 10px;
+  background: var(--off-white);
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--dark-gray);
+  border: 1px solid var(--light-gray);
+  animation: scaleIn 0.3s both;
+}
+
+/* NOTES */
+.notes-area {
+  flex: 1;
+  width: 100%;
+  min-height: 200px;
+  padding: 12px;
+  border: 1.5px solid var(--light-gray);
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: 'Cairo', sans-serif;
+  color: var(--dark-gray);
+  background: var(--off-white);
+  resize: none;
+  text-align: right;
+  line-height: 1.8;
+}
+
+.notes-area:focus { outline: none; border-color: var(--teal); }
+
+.small-action-btn {
+  padding: 7px 14px;
+  background: rgba(2,128,144,0.08);
+  border: 1px solid rgba(2,128,144,0.2);
+  border-radius: 8px;
+  font-size: 12px;
+  font-family: 'Cairo', sans-serif;
+  color: var(--teal);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.small-action-btn:hover { background: rgba(2,128,144,0.15); }
+
+.small-input {
+  padding: 8px 12px;
+  border: 1.5px solid var(--light-gray);
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: 'Cairo', sans-serif;
+  color: var(--dark-gray);
+  background: var(--off-white);
+  text-align: right;
+  width: 100%;
+}
+
+.small-input:focus { outline: none; border-color: var(--teal); }
+
+/* TRAINER STATS */
+.trainer-stat-card {
+  background: var(--off-white);
+  border: 1px solid var(--light-gray);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+
+.tsc-num { font-size: 32px; font-weight: 900; color: var(--dark-teal); }
+.tsc-label { font-size: 12px; color: var(--mid-gray); }
+
+.trainer-tab-content { display: none; flex: 1; overflow-y: auto; }
+.trainer-tab-content.active { display: block; }
+
+/* POLL */
+.poll-option-bar {
+  margin-bottom: 10px;
+}
+
+.pob-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 4px;
+  color: var(--dark-gray);
+}
+
+.pob-bar {
+  height: 8px;
+  background: var(--light-gray);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.pob-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--mint));
+  border-radius: 4px;
+  transition: width 0.6s;
+}
+
+.poll-vote-btn {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--light-gray);
+  border-radius: 10px;
+  background: var(--off-white);
+  font-size: 13px;
+  font-family: 'Cairo', sans-serif;
+  color: var(--dark-gray);
+  cursor: pointer;
+  text-align: right;
+  transition: all 0.2s;
+  margin-bottom: 7px;
+}
+
+.poll-vote-btn:hover { border-color: var(--teal); background: rgba(2,128,144,0.06); }
+.poll-vote-btn.voted { background: rgba(2,128,144,0.12); border-color: var(--teal); color: var(--teal); font-weight: 700; }
+
+/* TOAST */
+#toast-container {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.toast {
+  padding: 10px 22px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 600;
+  animation: fadeInDown 0.4s both;
+  max-width: 340px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.toast.success { background: var(--mint); color: var(--white); }
+.toast.info { background: var(--scholar-blue); color: var(--white); }
+.toast.warning { background: var(--gold); color: var(--white); }
+
+/* COMPARISON CHART */
+.comp-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.comp-label { width: 80px; text-align: right; color: var(--dark-gray); font-size: 11px; }
+
+.comp-bars { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+
+.comp-bar {
+  height: 14px;
+  border-radius: 4px;
+  transition: width 0.8s;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-left: 6px;
+}
+
+.comp-bar span { font-size: 10px; color: var(--white); font-weight: 700; }
+
+/* TRAINER MSG NOTIFICATION */
+#trainer-notification {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--dark-teal), var(--teal));
+  color: var(--white);
+  padding: 14px 24px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-family: 'Cairo', sans-serif;
+  z-index: 9999;
+  display: none;
+  box-shadow: 0 8px 30px rgba(2,128,144,0.4);
+  max-width: 400px;
+  text-align: center;
+  animation: fadeInDown 0.4s both;
+}
+</style>
+
+<!-- ================================================================
+     JAVASCRIPT FOR ALL INTERACTIVE FEATURES
+================================================================ -->
+<script>
+// ─── DATA STORE ───────────────────────────────────────────────────────
+const store = {
+  preScore: null,
+  postScore: null,
+  preAnswers: {},
+  postAnswers: {},
+  questions: [],
+  emojiLog: [],
+  impactScores: {},
+  impactResponses: [],
+  poll: null,
+  pollVotes: {},
+  userVoted: false,
+  timerRunning: false,
+  timerSeconds: 0,
+  timerInterval: null,
+  participants: 0,
+};
+
+// ─── QUIZ DATA ────────────────────────────────────────────────────────
+const quizQuestions = [
+  {
+    q: "ما هو الاختصار الكامل لـ ORCID؟",
+    options: ["Open Research and Citation ID", "Open Researcher and Contributor ID", "Online Research Content Identifier", "Official Research Community ID"],
+    correct: 1,
+    explanation: "ORCID تعني Open Researcher and Contributor ID — معرف الباحث والمساهم المفتوح"
+  },
+  {
+    q: "كم عدد خانات معرف ORCID؟",
+    options: ["8 خانات", "12 خانة", "16 خانة", "20 خانة"],
+    correct: 2,
+    explanation: "معرف ORCID مكوّن من 16 خانة رقمية مثل: 0000-0002-1825-0097"
+  },
+  {
+    q: "ماذا يقيس h-index في Google Scholar؟",
+    options: ["عدد الأبحاث المنشورة فقط", "عدد المجلات التي نشرت فيها", "عدد الأبحاث التي اقتُبست مرات مساوية لعدد h", "إجمالي عدد الكلمات المنشورة"],
+    correct: 2,
+    explanation: "h-index يعني: h مقالة اقتُبست h مرة على الأقل. مثال: h-index=10 تعني 10 مقالات اقتُبست 10 مرات أو أكثر"
+  },
+  {
+    q: "ما هو RG Score في ResearchGate؟",
+    options: ["عدد الأبحاث المرفوعة", "مؤشر يقيس تفاعل مجتمع ResearchGate مع أبحاثك", "عدد المتابعين فقط", "متوسط عامل التأثير لمجلاتك"],
+    correct: 1,
+    explanation: "RG Score هو مؤشر يقيس مدى تفاعل مجتمع ResearchGate مع أعمالك البحثية"
+  },
+  {
+    q: "أي من المنصات التالية متخصص في قياس مؤشرات الاقتباس بشكل أساسي؟",
+    options: ["ORCID", "Academia.edu", "Google Scholar", "ResearchGate فقط"],
+    correct: 2,
+    explanation: "Google Scholar هو الأداة الأشمل لتتبع الاقتباسات وحساب h-index وi10-index"
+  },
+  {
+    q: "ما الميزة الرئيسية للنسخة المدفوعة من Academia.edu؟",
+    options: ["رفع أبحاث غير محدودة", "معرفة من شاهد بحثك بالاسم والمؤسسة", "ربط DOI تلقائياً", "متابعة باحثين آخرين"],
+    correct: 1,
+    explanation: "الميزة الرئيسية في Premium هي معرفة هوية من شاهد بحثك والحصول على تحليلات مفصّلة"
+  },
+  {
+    q: "ما الترتيب الموصى به عند التسجيل في المنصات؟",
+    options: ["Academia أولاً ثم Scholar ثم RG ثم ORCID", "ORCID أولاً ثم Scholar ثم ResearchGate ثم Academia", "Scholar أولاً لأنه الأكثر شهرة", "الترتيب لا يهم"],
+    correct: 1,
+    explanation: "الترتيب الصحيح: ORCID أولاً لأنه المحور المركزي، ثم Scholar، ثم ResearchGate، ثم Academia"
+  },
+  {
+    q: "ما معنى i10-index في Google Scholar؟",
+    options: ["عدد المقالات التي لها 10+ مشاهدات", "عدد المقالات التي اقتُبست 10 مرات أو أكثر", "متوسط الاقتباسات لأحدث 10 أبحاث", "عدد المجلات العشر الأولى"],
+    correct: 1,
+    explanation: "i10-index = عدد المقالات التي حصلت على 10 اقتباسات أو أكثر. اخترعه Google كمقياس خاص"
+  },
+  {
+    q: "لماذا يُعدّ ORCID حلاً لمشكلة تكرار أسماء الباحثين؟",
+    options: ["لأنه يغير اسمك إلى اسم آخر", "لأنه يمنحك معرفاً رقمياً فريداً لا يتكرر", "لأنه يحذف حسابات الباحثين المكررة", "لأنه يترجم اسمك للإنجليزية"],
+    correct: 1,
+    explanation: "ORCID يمنح كل باحث معرفاً فريداً من 16 خانة، مما يحل مشكلة الالتباس بين الأسماء المتشابهة"
+  },
+  {
+    q: "كيف تُحسّن RG Score في ResearchGate؟",
+    options: ["برفع أبحاث بدون بيانات", "بالإجابة على طلبات النص الكامل والتفاعل", "بمتابعة أكبر عدد من الباحثين فقط", "بتغيير ملفك الشخصي يومياً"],
+    correct: 1,
+    explanation: "RG Score يتحسن بالإجابة على طلبات النص الكامل، رفع الأبحاث الكاملة، والتفاعل مع المجتمع البحثي"
+  }
+];
+
+// ─── TEST ENGINE ──────────────────────────────────────────────────────
+let testState = { mode: null, current: 0, answers: {}, startTime: null };
+
+function startTest(mode) {
+  testState = { mode, current: 0, answers: {}, startTime: Date.now() };
+  const prefix = mode === 'pre' ? 'pretest' : 'posttest';
+  document.getElementById(prefix + '-intro').style.display = 'none';
+  const questionsEl = document.getElementById(prefix + '-questions');
+  questionsEl.style.display = 'block';
+  renderQuestion(mode);
+}
+
+function renderQuestion(mode) {
+  const prefix = mode === 'pre' ? 'pretest' : 'posttest';
+  const container = document.getElementById(prefix + '-questions');
+  const i = testState.current;
+  const q = quizQuestions[i];
+  const total = quizQuestions.length;
+  const pct = Math.round((i / total) * 100);
+
+  container.innerHTML = `
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" style="width:${pct}%"></div>
+    </div>
+    <div class="question-card">
+      <div class="qc-header">
+        <div class="qc-num">${i + 1}</div>
+        <div class="test-progress">سؤال ${i + 1} من ${total}</div>
+      </div>
+      <div class="qc-text">${q.q}</div>
+      <div class="options-list" id="options-${i}">
+        ${q.options.map((opt, oi) => `
+          <button class="option-btn" onclick="selectAnswer('${mode}', ${i}, ${oi})">${opt}</button>
+        `).join('')}
+      </div>
+      <div class="qc-feedback" id="feedback-${i}"></div>
+    </div>
+    <div class="test-nav-row">
+      <button class="small-action-btn" onclick="nextQuestion('${mode}')" id="next-q-btn" style="display:none;background:var(--teal);color:#fff;border-color:var(--teal)">
+        ${i < total - 1 ? 'التالي ←' : 'عرض النتيجة 🏆'}
+      </button>
+    </div>
+  `;
+}
+
+function selectAnswer(mode, qIndex, optIndex) {
+  if (testState.answers[qIndex] !== undefined) return;
+  testState.answers[qIndex] = optIndex;
+
+  const q = quizQuestions[qIndex];
+  const opts = document.querySelectorAll(`#options-${qIndex} .option-btn`);
+  opts.forEach((btn, i) => {
+    btn.style.pointerEvents = 'none';
+    if (i === q.correct) btn.classList.add('correct');
+    else if (i === optIndex && i !== q.correct) btn.classList.add('wrong');
+  });
+
+  const fb = document.getElementById(`feedback-${qIndex}`);
+  if (optIndex === q.correct) {
+    fb.className = 'qc-feedback correct-fb';
+    fb.textContent = '✅ إجابة صحيحة! ' + q.explanation;
+  } else {
+    fb.className = 'qc-feedback wrong-fb';
+    fb.textContent = '❌ ' + q.explanation;
+  }
+  fb.style.display = 'block';
+
+  document.getElementById('next-q-btn').style.display = 'block';
+}
+
+function nextQuestion(mode) {
+  testState.current++;
+  if (testState.current >= quizQuestions.length) {
+    showResult(mode);
+  } else {
+    renderQuestion(mode);
+  }
+}
+
+function showResult(mode) {
+  const prefix = mode === 'pre' ? 'pretest' : 'posttest';
+  const container = document.getElementById(prefix + '-questions');
+  container.style.display = 'none';
+  const resultEl = document.getElementById(prefix + '-result');
+  resultEl.style.display = 'block';
+
+  const correct = Object.entries(testState.answers).filter(([qi, ai]) => quizQuestions[qi].correct === ai).length;
+  const total = quizQuestions.length;
+  const pct = Math.round((correct / total) * 100);
+  const elapsed = Math.round((Date.now() - testState.startTime) / 1000);
+  const mins = Math.floor(elapsed / 60), secs = elapsed % 60;
+
+  let emoji, msg;
+  if (pct >= 80) { emoji = '🏆'; msg = 'ممتاز! معرفتك قوية جداً'; }
+  else if (pct >= 60) { emoji = '👍'; msg = 'جيد! لديك قاعدة معرفية جيدة'; }
+  else if (pct >= 40) { emoji = '📚'; msg = 'متوسط — الدورة ستفيدك كثيراً'; }
+  else { emoji = '🌱'; msg = 'مبتدئ — ستستفيد جداً من الدورة!'; }
+
+  if (mode === 'pre') {
+    store.preScore = pct;
+    store.preAnswers = {...testState.answers};
+    document.getElementById('t-pretest-avg').textContent = pct + '%';
+    document.getElementById('pretest-score-reminder').style.display = 'block';
+    document.getElementById('pretest-score-reminder').textContent = `نتيجتك القبلية كانت: ${pct}% (${correct}/${total}) — لنرَ كم تقدمت!`;
+  } else {
+    store.postScore = pct;
+    store.postAnswers = {...testState.answers};
+    document.getElementById('t-posttest-avg').textContent = pct + '%';
+    updateComparisonChart();
+  }
+
+  let compHtml = '';
+  if (mode === 'post' && store.preScore !== null) {
+    const diff = pct - store.preScore;
+    const diffColor = diff > 0 ? 'var(--orcid-green)' : diff < 0 ? '#EF4444' : 'var(--mid-gray)';
+    const diffIcon = diff > 0 ? '📈' : diff < 0 ? '📉' : '➡️';
+    compHtml = `
+      <div class="comparison-badge" style="background:${diff>0?'rgba(166,206,57,0.15)':diff<0?'rgba(239,68,68,0.1)':'rgba(100,116,139,0.1)'};color:${diffColor}">
+        ${diffIcon} ${diff > 0 ? '+' : ''}${diff}% مقارنة بالاختبار القبلي
+        ${diff > 10 ? ' — تقدم رائع! 🎉' : diff > 0 ? ' — تحسن ملحوظ' : diff === 0 ? ' — نفس النتيجة' : ' — راجع المحتوى'}
+      </div>
+    `;
+  }
+
+  resultEl.innerHTML = `
+    <div class="result-card">
+      <div class="result-big">${emoji}</div>
+      <div class="result-score">${pct}%</div>
+      <div class="result-label">${correct} / ${total} إجابة صحيحة</div>
+      <div class="result-msg">${msg}</div>
+      ${compHtml}
+      <div class="score-breakdown">
+        <div class="sb-item" style="background:rgba(166,206,57,0.12)">
+          <div class="sb-num" style="color:var(--orcid-green)">${correct}</div>
+          <div class="sb-label">صحيح</div>
+        </div>
+        <div class="sb-item" style="background:rgba(239,68,68,0.1)">
+          <div class="sb-num" style="color:#EF4444">${total - correct}</div>
+          <div class="sb-label">خطأ</div>
+        </div>
+        <div class="sb-item" style="background:rgba(2,128,144,0.08)">
+          <div class="sb-num" style="color:var(--teal)">${mins}:${String(secs).padStart(2,'0')}</div>
+          <div class="sb-label">الوقت</div>
+        </div>
+      </div>
+      <button class="start-btn" onclick="retakeTest('${mode}')" style="background:var(--light-gray);color:var(--dark-gray);margin-top:8px">
+        🔄 إعادة الاختبار
+      </button>
+    </div>
+  `;
+
+  showToast(mode === 'pre' ? `نتيجتك القبلية: ${pct}%` : `نتيجتك البعدية: ${pct}% ${store.preScore !== null ? '| تقدمت ' + (pct - store.preScore) + '%' : ''}`, 'success');
+}
+
+function retakeTest(mode) {
+  const prefix = mode === 'pre' ? 'pretest' : 'posttest';
+  document.getElementById(prefix + '-result').style.display = 'none';
+  document.getElementById(prefix + '-intro').style.display = 'block';
+}
+
+// ─── IMPACT SCALE ─────────────────────────────────────────────────────
+const impactDimensions = [
+  { id: 'knowledge', label: 'المعرفة بالمنصات الأكاديمية', icon: '📚' },
+  { id: 'skills', label: 'القدرة على إنشاء الملفات الأكاديمية', icon: '🛠️' },
+  { id: 'confidence', label: 'الثقة في بناء هويتي البحثية', icon: '💪' },
+  { id: 'integration', label: 'فهم التكامل بين المنصات', icon: '🔗' },
+  { id: 'motivation', label: 'الدافعية للتطبيق الفوري', icon: '🚀' },
+  { id: 'overall', label: 'التقييم العام للدورة', icon: '⭐' },
+];
+
+const impactScores = {};
+let recommendVal = null;
+
+function buildImpactItems() {
+  const container = document.getElementById('impact-items');
+  container.innerHTML = impactDimensions.map(dim => `
+    <div class="impact-item">
+      <div class="impact-item-label">${dim.icon} ${dim.label}</div>
+      <div class="rating-stars" id="stars-${dim.id}">
+        ${[1,2,3,4,5].map(n => `
+          <button class="star-btn" data-dim="${dim.id}" data-val="${n}" onclick="setRating('${dim.id}', ${n})">${n}</button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function setRating(dim, val) {
+  impactScores[dim] = val;
+  document.querySelectorAll(`#stars-${dim} .star-btn`).forEach(btn => {
+    btn.classList.toggle('active', parseInt(btn.dataset.val) <= val);
+  });
+}
+
+function submitImpact() {
+  const filled = Object.keys(impactScores).length;
+  if (filled < impactDimensions.length) {
+    showToast(`يرجى تقييم جميع المحاور (${filled}/${impactDimensions.length})`, 'warning');
+    return;
+  }
+
+  const avg = Object.values(impactScores).reduce((a, b) => a + b, 0) / Object.values(impactScores).length;
+  const response = {
+    scores: {...impactScores},
+    benefit: document.getElementById('q-benefit').value,
+    more: document.getElementById('q-more').value,
+    improve: document.getElementById('q-improve').value,
+    recommend: recommendVal,
+    avg: avg.toFixed(1),
+    time: new Date().toLocaleTimeString('ar')
+  };
+
+  store.impactResponses.push(response);
+  updateImpactTrainer();
+
+  document.getElementById('impact-form').style.display = 'none';
+  document.getElementById('impact-result').style.display = 'block';
+  document.getElementById('impact-result').innerHTML = `
+    <div class="result-card">
+      <div class="result-big">📊</div>
+      <div class="result-score">${avg.toFixed(1)}/5</div>
+      <div class="result-label">متوسط تقييمك العام</div>
+      <div class="result-msg">${avg >= 4 ? '🌟 رائع! تأثير عالي جداً' : avg >= 3 ? '👍 تأثير جيد' : '📈 لا بأس — هناك مجال للتطوير'}</div>
+      <div class="score-breakdown" style="grid-template-columns:1fr 1fr 1fr">
+        ${impactDimensions.slice(0,3).map(d => `
+          <div class="sb-item" style="background:rgba(124,58,237,0.08)">
+            <div class="sb-num" style="color:#7C3AED">${impactScores[d.id]}</div>
+            <div class="sb-label">${d.icon}</div>
+          </div>
+        `).join('')}
+      </div>
+      ${response.recommend ? `<div style="margin-top:12px;font-size:13px;color:var(--mid-gray)">توصيتك: <strong style="color:var(--teal)">${response.recommend}</strong></div>` : ''}
+      <button class="start-btn" onclick="document.getElementById('impact-form').style.display='block';document.getElementById('impact-result').style.display='none'" style="background:var(--light-gray);color:var(--dark-gray);margin-top:12px">تعديل التقييم</button>
+    </div>
+  `;
+
+  showToast('شكراً! تم إرسال تقييمك بنجاح 📊', 'success');
+}
+
+document.querySelectorAll('.rec-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    recommendVal = btn.dataset.val;
+    document.querySelectorAll('.rec-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// ─── QUESTIONS / INTERACTION ──────────────────────────────────────────
+function sendQuestion() {
+  const text = document.getElementById('q-text').value.trim();
+  if (!text) { showToast('اكتب سؤالك أولاً', 'warning'); return; }
+
+  const name = document.getElementById('q-name').value.trim() || 'متدرب';
+  const type = document.getElementById('q-type').value;
+
+  const q = { id: Date.now(), name, text, type, likes: 0, time: new Date().toLocaleTimeString('ar'), liked: false };
+  store.questions.push(q);
+  store.participants = Math.max(store.participants, store.questions.map(q => q.name).filter((v, i, a) => a.indexOf(v) === i).length);
+  document.getElementById('t-participants').textContent = store.participants;
+  document.getElementById('t-questions-count').textContent = store.questions.length;
+
+  renderFeed();
+  renderTrainerQuestions();
+  document.getElementById('q-text').value = '';
+  showToast('تم إرسال سؤالك للمدرب ✅', 'success');
+}
+
+function renderFeed() {
+  const feed = document.getElementById('questions-feed');
+  if (store.questions.length === 0) {
+    feed.innerHTML = '<div class="feed-empty">لا توجد أسئلة بعد. كن الأول!</div>';
+    return;
+  }
+  feed.innerHTML = store.questions.slice().reverse().map(q => `
+    <div class="q-feed-item">
+      <div class="qfi-header">
+        <span class="qfi-name">👤 ${q.name}</span>
+        <span class="qfi-type">${q.type}</span>
+      </div>
+      <div class="qfi-text">${q.text}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+        <button class="qfi-like-btn ${q.liked ? 'liked' : ''}" onclick="toggleLike(${q.id})">
+          ❤️ ${q.likes > 0 ? q.likes : 'إعجاب'}
+        </button>
+        <span style="font-size:11px;color:var(--mid-gray)">${q.time}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleLike(id) {
+  const q = store.questions.find(q => q.id === id);
+  if (!q) return;
+  q.liked = !q.liked;
+  q.likes += q.liked ? 1 : -1;
+  renderFeed();
+  renderTrainerQuestions();
+}
+
+// ─── EMOJI REACTIONS ──────────────────────────────────────────────────
+function sendEmoji(emoji, label) {
+  const item = { emoji, label, time: new Date().toLocaleTimeString('ar') };
+  store.emojiLog.push(item);
+
+  const log = document.getElementById('emoji-log');
+  const div = document.createElement('div');
+  div.className = 'emoji-log-item';
+  div.textContent = `${emoji} ${label}`;
+  log.prepend(div);
+
+  const msg = document.getElementById('emoji-sent-msg');
+  msg.style.display = 'block';
+  msg.textContent = `تم إرسال "${emoji} ${label}" للمدرب!`;
+  setTimeout(() => { msg.style.display = 'none'; }, 3000);
+
+  // Update trainer live
+  updateTrainerEmojiLive(emoji, label);
+  showToast(`أرسلت: ${emoji} ${label}`, 'info');
+}
+
+function updateTrainerEmojiLive(emoji, label) {
+  const liveEl = document.getElementById('trainer-emoji-live');
+  const items = liveEl.querySelectorAll('.emoji-log-item');
+  if (items.length === 0) liveEl.innerHTML = '';
+
+  const div = document.createElement('div');
+  div.className = 'emoji-log-item';
+  div.textContent = `${emoji} ${label}`;
+  div.style.animation = 'scaleIn 0.3s both';
+  liveEl.prepend(div);
+
+  if (liveEl.children.length > 10) liveEl.removeChild(liveEl.lastChild);
+}
+
+// ─── NOTES ────────────────────────────────────────────────────────────
+function copyNotes() {
+  const notes = document.getElementById('my-notes').value;
+  if (!notes.trim()) { showToast('لا توجد ملاحظات للنسخ', 'warning'); return; }
+  navigator.clipboard.writeText(notes).then(() => showToast('تم نسخ الملاحظات 📋', 'success'));
+}
+
+function clearNotes() {
+  if (confirm('هل تريد مسح جميع الملاحظات؟')) {
+    document.getElementById('my-notes').value = '';
+    showToast('تم مسح الملاحظات', 'info');
+  }
+}
+
+// ─── TABS ─────────────────────────────────────────────────────────────
+function switchTab(name) {
+  document.querySelectorAll('#panel-interact .itab').forEach((t, i) => {
+    const names = ['questions', 'poll', 'emoji', 'notes'];
+    t.classList.toggle('active', names[i] === name);
+  });
+  document.querySelectorAll('#panel-interact .itab-content').forEach(c => {
+    c.classList.remove('active');
+  });
+  document.getElementById('tab-' + name).classList.add('active');
+
+  if (name === 'poll') renderPollArea();
+}
+
+function switchTrainerTab(name) {
+  document.querySelectorAll('#panel-trainer .itab').forEach((t, i) => {
+    const names = ['overview', 'questions', 'polls', 'results'];
+    t.classList.toggle('active', names[i] === name);
+  });
+  document.querySelectorAll('.trainer-tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('trainer-tab-' + name).classList.add('active');
+}
+
+// ─── POLL ─────────────────────────────────────────────────────────────
+function launchPoll() {
+  const q = document.getElementById('poll-question').value.trim();
+  if (!q) { showToast('اكتب سؤال التصويت أولاً', 'warning'); return; }
+
+  const opts = Array.from(document.querySelectorAll('.poll-opt'))
+    .map(i => i.value.trim()).filter(Boolean);
+
+  if (opts.length < 2) { showToast('أضف خيارين على الأقل', 'warning'); return; }
+
+  store.poll = { question: q, options: opts, votes: new Array(opts.length).fill(0), total: 0 };
+  store.userVoted = false;
+
+  renderPollArea();
+  renderPollResults();
+  showToast('تم إطلاق التصويت! 🚀', 'success');
+  showTrainerMsg('📊 تم إطلاق تصويت جديد — اضغط على غرفة التفاعل للمشاركة!');
+}
+
+function renderPollArea() {
+  const area = document.getElementById('poll-area');
+  if (!store.poll) {
+    area.innerHTML = '<div class="feed-empty" style="padding:40px 20px">لا يوجد تصويت نشط حالياً.<br><small>انتظر حتى يطلق المدرب تصويتاً.</small></div>';
+    return;
+  }
+
+  const p = store.poll;
+  if (!store.userVoted) {
+    area.innerHTML = `
+      <div style="font-size:14px;font-weight:700;color:var(--dark-gray);margin-bottom:14px">📊 ${p.question}</div>
+      ${p.options.map((opt, i) => `
+        <button class="poll-vote-btn" onclick="castVote(${i})">${opt}</button>
+      `).join('')}
+    `;
+  } else {
+    const maxVotes = Math.max(...p.votes, 1);
+    area.innerHTML = `
+      <div style="font-size:14px;font-weight:700;color:var(--dark-gray);margin-bottom:14px">📊 ${p.question}</div>
+      <div style="font-size:12px;color:var(--mid-gray);margin-bottom:10px">إجمالي الأصوات: ${p.total}</div>
+      ${p.options.map((opt, i) => {
+        const pct = p.total > 0 ? Math.round((p.votes[i] / p.total) * 100) : 0;
+        return `
+          <div class="poll-option-bar">
+            <div class="pob-header"><span>${opt}</span><strong>${pct}%</strong></div>
+            <div class="pob-bar"><div class="pob-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join('')}
+      <div style="font-size:12px;color:var(--mint);margin-top:8px;text-align:center">✅ تم تسجيل صوتك</div>
+    `;
+  }
+}
+
+function castVote(optIndex) {
+  if (store.userVoted || !store.poll) return;
+  store.poll.votes[optIndex]++;
+  store.poll.total++;
+  store.userVoted = true;
+  renderPollArea();
+  renderPollResults();
+  showToast('تم تسجيل صوتك! ✅', 'success');
+}
+
+function renderPollResults() {
+  const el = document.getElementById('poll-results-trainer');
+  if (!store.poll) { el.innerHTML = '<div class="feed-empty">لم يُطلق تصويت بعد</div>'; return; }
+  const p = store.poll;
+  el.innerHTML = `
+    <div style="font-size:13px;font-weight:700;margin-bottom:10px">${p.question}</div>
+    <div style="font-size:12px;color:var(--mid-gray);margin-bottom:8px">أصوات: ${p.total}</div>
+    ${p.options.map((opt, i) => {
+      const pct = p.total > 0 ? Math.round((p.votes[i] / p.total) * 100) : 0;
+      return `
+        <div class="poll-option-bar">
+          <div class="pob-header"><span>${opt}</span><strong>${p.votes[i]} صوت (${pct}%)</strong></div>
+          <div class="pob-bar"><div class="pob-fill" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    }).join('')}
+  `;
+}
+
+// ─── TRAINER FEATURES ─────────────────────────────────────────────────
+function renderTrainerQuestions() {
+  const el = document.getElementById('trainer-questions-list');
+  if (store.questions.length === 0) {
+    el.innerHTML = '<div class="feed-empty">لا أسئلة واردة بعد</div>';
+    return;
+  }
+  el.innerHTML = store.questions.slice().reverse().map(q => `
+    <div class="q-feed-item" style="border-right:3px solid var(--teal)">
+      <div class="qfi-header">
+        <span class="qfi-name">👤 ${q.name}</span>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span class="qfi-type">${q.type}</span>
+          ${q.likes > 0 ? `<span style="font-size:11px;color:#EF4444">❤️ ${q.likes}</span>` : ''}
+        </div>
+      </div>
+      <div class="qfi-text">${q.text}</div>
+      <div style="font-size:11px;color:var(--mid-gray);margin-top:4px">${q.time}</div>
+    </div>
+  `).join('');
+}
+
+function clearQuestions() {
+  if (confirm('مسح جميع الأسئلة؟')) {
+    store.questions = [];
+    renderFeed();
+    renderTrainerQuestions();
+    document.getElementById('t-questions-count').textContent = '0';
+    showToast('تم مسح الأسئلة', 'info');
+  }
+}
+
+function sendTrainerMsg() {
+  const msg = document.getElementById('trainer-msg').value.trim();
+  if (!msg) return;
+  showTrainerMsg('📢 ' + msg);
+  document.getElementById('trainer-msg').value = '';
+  showToast('تم إرسال الإشعار ✅', 'success');
+}
+
+function showTrainerMsg(msg) {
+  let el = document.getElementById('trainer-notification');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'trainer-notification';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 5000);
+}
+
+function updateImpactTrainer() {
+  const el = document.getElementById('impact-results-trainer');
+  if (store.impactResponses.length === 0) {
+    el.innerHTML = '<div class="feed-empty">لا تقييمات بعد</div>';
+    return;
+  }
+  el.innerHTML = store.impactResponses.map((r, i) => `
+    <div style="background:var(--off-white);border:1px solid var(--light-gray);border-radius:10px;padding:12px;margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;font-size:12px">
+        <strong>متدرب ${i+1}</strong>
+        <span style="color:var(--teal);font-weight:700">${r.avg}/5 ⭐</span>
+      </div>
+      ${r.benefit ? `<div style="font-size:12px;color:var(--mid-gray);margin-top:4px">💡 ${r.benefit}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function updateComparisonChart() {
+  const el = document.getElementById('comparison-chart');
+  if (store.preScore === null && store.postScore === null) {
+    el.innerHTML = '<div class="feed-empty">لا بيانات بعد</div>';
+    return;
+  }
+
+  const pre = store.preScore || 0;
+  const post = store.postScore || 0;
+  const diff = post - pre;
+
+  el.innerHTML = `
+    <div style="background:var(--off-white);border:1px solid var(--light-gray);border-radius:12px;padding:16px">
+      <div class="comp-row">
+        <div class="comp-label">القبلي</div>
+        <div class="comp-bars">
+          <div class="comp-bar" style="width:${pre}%;background:var(--mid-gray);min-width:30px">
+            <span>${pre}%</span>
+          </div>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-label">البعدي</div>
+        <div class="comp-bars">
+          <div class="comp-bar" style="width:${post}%;background:linear-gradient(90deg,var(--teal),var(--mint));min-width:30px">
+            <span>${post}%</span>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:10px;font-size:14px;font-weight:700;color:${diff>=0?'var(--teal)':'#EF4444'}">
+        ${diff > 0 ? '📈 تحسن بمقدار +' + diff + '%' : diff < 0 ? '📉 انخفض بمقدار ' + diff + '%' : '➡️ نفس النتيجة'}
+      </div>
+    </div>
+  `;
+}
+
+function exportResults() {
+  const data = {
+    preScore: store.preScore,
+    postScore: store.postScore,
+    improvement: store.postScore && store.preScore ? store.postScore - store.preScore : null,
+    questionsCount: store.questions.length,
+    impactResponses: store.impactResponses.length,
+    emojiInteractions: store.emojiLog.length,
+    exportTime: new Date().toLocaleString('ar')
+  };
+
+  const txt = `تقرير جلسة الدورة التدريبية
+========================
+التاريخ: ${data.exportTime}
+الاختبار القبلي: ${data.preScore !== null ? data.preScore + '%' : 'لم يُجرَ'}
+الاختبار البعدي: ${data.postScore !== null ? data.postScore + '%' : 'لم يُجرَ'}
+التحسن: ${data.improvement !== null ? (data.improvement > 0 ? '+' : '') + data.improvement + '%' : 'غير محسوب'}
+أسئلة المتدربين: ${data.questionsCount}
+تقييمات مقياس الأثر: ${data.impactResponses}
+تفاعلات الإيموجي: ${data.emojiInteractions}`;
+
+  const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'تقرير-الدورة.txt';
+  a.click();
+  showToast('تم تصدير التقرير 📥', 'success');
+}
+
+// ─── TIMER ────────────────────────────────────────────────────────────
+function toggleTimer() {
+  store.timerRunning = !store.timerRunning;
+  document.getElementById('timer-btn').textContent = store.timerRunning ? '⏸ إيقاف' : '▶ ابدأ';
+  if (store.timerRunning) {
+    store.timerInterval = setInterval(() => {
+      store.timerSeconds++;
+      const h = Math.floor(store.timerSeconds / 3600);
+      const m = Math.floor((store.timerSeconds % 3600) / 60);
+      const s = store.timerSeconds % 60;
+      document.getElementById('session-timer').textContent =
+        [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
+    }, 1000);
+  } else {
+    clearInterval(store.timerInterval);
+  }
+}
+
+function resetTimer() {
+  clearInterval(store.timerInterval);
+  store.timerRunning = false;
+  store.timerSeconds = 0;
+  document.getElementById('session-timer').textContent = '00:00:00';
+  document.getElementById('timer-btn').textContent = '▶ ابدأ';
+}
+
+// ─── PANEL MANAGER ────────────────────────────────────────────────────
+let activePanel = null;
+
+function openPanel(name) {
+  closePanel();
+  const panel = document.getElementById('panel-' + name);
+  panel.classList.add('open');
+  document.getElementById('overlay').classList.add('active');
+  activePanel = name;
+  document.body.style.overflow = 'hidden';
+
+  // Disable keyboard nav when panel open
+  window._panelOpen = true;
+}
+
+function closePanel() {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('open'));
+  document.getElementById('overlay').classList.remove('active');
+  activePanel = null;
+  document.body.style.overflow = '';
+  window._panelOpen = false;
+}
+
+// ─── KEYBOARD: disable slide nav when panel open ──────────────────────
+const origKeydown = document.onkeydown;
+document.addEventListener('keydown', (e) => {
+  if (window._panelOpen && e.key === 'Escape') closePanel();
+}, true);
+
+// Patch goTo to check
+const _origGoTo = goTo;
+window.goTo = function(n) {
+  if (window._panelOpen) return;
+  _origGoTo(n);
+};
+
+// ─── INIT ─────────────────────────────────────────────────────────────
+buildImpactItems();
+renderFeed();
+renderPollArea();
+renderTrainerQuestions();
+updateComparisonChart();
+
+// Show pre-test score in post-test panel if available
+document.getElementById('panel-post-test').addEventListener('click', () => {
+  if (store.preScore !== null) {
+    document.getElementById('pretest-score-reminder').style.display = 'block';
+  }
+}, { once: false });
+</script>
+</body>
+</html>
